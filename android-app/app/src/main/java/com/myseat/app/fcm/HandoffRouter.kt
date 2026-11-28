@@ -25,7 +25,7 @@ object HandoffRouter {
         if (eventCode.isEmpty() || venueCode.isEmpty() || sessionId.isEmpty() || dateCode.isEmpty()) {
             return null
         }
-        return "https://in.bookmyshow.com/seat-layout/$eventCode/$venueCode/$sessionId/$dateCode"
+        return "https://in.bookmyshow.com/seat-layout/${urlEncode(eventCode)}/${urlEncode(venueCode)}/${urlEncode(sessionId)}/${urlEncode(dateCode)}"
     }
 
     fun buildDistrictChromeSeatLayoutUrl(handoff: HandoffInfo): String? {
@@ -35,7 +35,7 @@ object HandoffRouter {
         if (frmtId.isEmpty() || encSessionId.isEmpty() || contentId.isEmpty()) {
             return null
         }
-        return "https://www.district.in/movies/seat-layout/$frmtId" +
+        return "https://www.district.in/movies/seat-layout/${urlEncode(frmtId)}" +
             "?encsessionid=${urlEncode(encSessionId)}" +
             "&freeseating=false&fromsessions=true&type=MOVIES" +
             "&contentid=${urlEncode(contentId)}"
@@ -47,7 +47,7 @@ object HandoffRouter {
         val cleanContentId = rawContentId.removePrefix("MV").removePrefix("mv")
         if (cleanContentId.isEmpty()) return null
         val slug = citySlug.trim().ifBlank { "hyderabad" }
-        return "https://www.district.in/movies/movie-tickets-in-${urlEncode(slug)}-MV$cleanContentId"
+        return "https://www.district.in/movies/movie-tickets-in-${urlEncode(slug)}-MV${urlEncode(cleanContentId)}"
     }
 
     fun openBmsSeatLayout(
@@ -99,6 +99,7 @@ object HandoffRouter {
                     return bmsAppIntent
                 }
                 val browserIntent = Intent(Intent.ACTION_VIEW, uri).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 if (browserIntent.resolveActivity(context.packageManager) != null) {
@@ -138,6 +139,7 @@ object HandoffRouter {
         }
 
         val fallback = Intent(Intent.ACTION_VIEW, uri).apply {
+            addCategory(Intent.CATEGORY_BROWSABLE)
             if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         return fallback.resolveActivity(pm) != null && startActivitySafely(context, fallback)

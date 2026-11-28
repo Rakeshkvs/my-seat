@@ -302,6 +302,7 @@ type DiscoveredShowtimeDTO struct {
 	DateCode     string             `json:"dateCode"`
 	Format       string             `json:"format"`
 	Language     string             `json:"language"`
+	ScreenNote   string             `json:"screenNote,omitempty"`
 	AreaPrices   map[string]float64 `json:"areaPrices"`
 }
 

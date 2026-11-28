@@ -5,12 +5,19 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
 
 	"myseat/internal/model"
+)
+
+const (
+	maxSeatRows  = 200
+	maxSeatCells = 20000
+	maxGridCol   = 500
 )
 
 func stripUTF8BOM(b []byte) []byte {
@@ -182,6 +189,7 @@ func ParseSeatLayout(rawJSON []byte, areaPrices map[string]float64, fetchedAtMs 
 
 	parsedRows := make([]model.SeatRow, 0, 32)
 	maxColumns := 0
+	totalCells := 0
 	hasUnknown := false
 	unknownSeen := make(map[string]struct{})
 	unknownCodes := []string{}
@@ -195,6 +203,9 @@ func ParseSeatLayout(rawJSON []byte, areaPrices map[string]float64, fetchedAtMs 
 			} else if p, ok := areaPrices[string(area.AreaDesc)]; ok {
 				price = p
 			}
+		}
+		if math.IsNaN(price) || math.IsInf(price, 0) || price < 0 {
+			price = 0
 		}
 
 		hasPrevRealInArea := false
@@ -211,6 +222,10 @@ func ParseSeatLayout(rawJSON []byte, areaPrices map[string]float64, fetchedAtMs 
 				}
 				continue
 			}
+			if len(parsedRows) >= maxSeatRows || totalCells+len(row.ObjSeat) > maxSeatCells {
+				return nil, fmt.Errorf("district seat layout exceeds safe bounds (rows=%d cells=%d)", len(parsedRows)+1, totalCells+len(row.ObjSeat))
+			}
+			totalCells += len(row.ObjSeat)
 
 			areaRowNum++
 			gridRowID, gridErr := strconv.Atoi(string(row.GridRowId))
@@ -236,8 +251,14 @@ func ParseSeatLayout(rawJSON []byte, areaPrices map[string]float64, fetchedAtMs 
 			groupNonFree := make(map[string]bool)
 
 			for i, s := range seats {
-				if int(s.GridSeatNum) > maxColumns {
-					maxColumns = int(s.GridSeatNum)
+				colIdx := int(s.GridSeatNum)
+				if colIdx < 0 {
+					colIdx = 0
+				} else if colIdx > maxGridCol {
+					colIdx = maxGridCol
+				}
+				if colIdx > maxColumns {
+					maxColumns = colIdx
 				}
 
 				code := string(s.SeatStatus)
@@ -267,7 +288,7 @@ func ParseSeatLayout(rawJSON []byte, areaPrices map[string]float64, fetchedAtMs 
 				}
 
 				cells[i] = model.SeatCell{
-					ColumnIndex:   int(s.GridSeatNum),
+					ColumnIndex:   colIdx,
 					DisplayNumber: firstNonEmpty(string(s.DisplaySeatNumber), string(s.SeatNumber)),
 					State:         state,
 					IsBestseller:  s.HighlightSeat == "bestSeat",
@@ -533,6 +554,7 @@ type districtSession struct {
 	ContentID     flexString     `json:"contentId"`
 	ScrnFmt       flexString     `json:"scrnFmt"`
 	Lang          flexString     `json:"lang"`
+	PremiumLabel  flexString     `json:"premiumLabel"`
 	SAvail        flexInt        `json:"sAvail"`
 	STotal        flexInt        `json:"sTotal"`
 	Areas         []districtArea `json:"areas"`
@@ -720,6 +742,7 @@ func ParseShowtimesV3(rawJSON []byte, city, citySlug string, cityID int) (string
 				DateCode:     ist.Format("20060102"),
 				Format:       firstNonEmpty(string(s.ScrnFmt), movieFmt, "2D"),
 				Language:     firstNonEmpty(string(s.Lang), movieLang),
+				ScreenNote:   strings.TrimSpace(string(s.PremiumLabel)),
 				AreaPrices:   extractAreaPrices(s.Areas),
 			})
 		}
@@ -918,6 +941,7 @@ func ParseMovieSSR(rawJSON []byte, city, citySlug string, cityID int) (string, [
 				DateCode:     ist.Format("20060102"),
 				Format:       firstNonEmpty(string(s.ScrnFmt), fallbackFmt, "2D"),
 				Language:     firstNonEmpty(string(s.Lang), movieLang),
+				ScreenNote:   strings.TrimSpace(string(s.PremiumLabel)),
 				AreaPrices:   extractAreaPrices(s.Areas),
 			})
 		}
@@ -1038,6 +1062,7 @@ func ParseCinemaSSR(rawJSON []byte, city, citySlug string, cityID int) (string, 
 				DateCode:     ist.Format("20060102"),
 				Format:       firstNonEmpty(string(s.ScrnFmt), "2D"),
 				Language:     string(s.Lang),
+				ScreenNote:   strings.TrimSpace(string(s.PremiumLabel)),
 				AreaPrices:   extractAreaPrices(s.Areas),
 			})
 		}

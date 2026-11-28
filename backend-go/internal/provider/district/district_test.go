@@ -600,6 +600,16 @@ func TestParseShowtimesV3_RealFixture(t *testing.T) {
 	if !found1101585 {
 		t.Fatal("cinema 1101585 session not found")
 	}
+	hasScreenNote := false
+	for _, s := range showtimes {
+		if s.ScreenNote != "" {
+			hasScreenNote = true
+			break
+		}
+	}
+	if !hasScreenNote {
+		t.Fatal("expected at least one District v3 showtime to populate ScreenNote from premiumLabel")
+	}
 }
 
 func TestParseMovieSSR_RealFixtureWithBOM(t *testing.T) {
@@ -817,5 +827,23 @@ func TestParseShareURL(t *testing.T) {
 	_, _, _, _, _, err = ParseShareURL("https://www.district.in/movies/seat-layout/Sv5grplFiK?encsessionid=abc")
 	if err == nil || !strings.Contains(err.Error(), "District seat-layout URLs cannot be resolved directly") {
 		t.Fatalf("expected seat-layout rejection error, got %v", err)
+	}
+
+	for _, bad := range []string{
+		"http://www.district.in/movies/x-MV1",
+		"https://attacker.example/x-MV1?district.in",
+		"https://evil-district.in/movies/x-CD1",
+		"https://user@www.district.in/movies/x-MV1",
+	} {
+		if _, _, _, _, _, err := ParseShareURL(bad); err == nil {
+			t.Fatalf("expected ParseShareURL to reject %q", bad)
+		}
+	}
+
+	if d := parseRetryAfter("31536000"); d != maxRetryAfter {
+		t.Fatalf("parseRetryAfter huge secs = %v, want %v", d, maxRetryAfter)
+	}
+	if d := parseRetryAfter("999999999999999999"); d != maxRetryAfter {
+		t.Fatalf("parseRetryAfter overflow secs = %v, want %v", d, maxRetryAfter)
 	}
 }

@@ -2,6 +2,8 @@
 *.key
 *.pub
 *.pem
+*.p12
+*.pfx
 *.jks
 *.keystore
 keystore.properties

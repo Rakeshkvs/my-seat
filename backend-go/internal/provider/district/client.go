@@ -25,6 +25,7 @@ const (
 	defaultWebBaseURL = "https://www.district.in"
 	defaultUserAgent  = "okhttp/4.12.0"
 	defaultCityID     = 12
+	maxRetryAfter     = 1 * time.Hour
 )
 
 var nextDataRe = regexp.MustCompile(`(?s)<script[^>]*id=["']__NEXT_DATA__["'][^>]*>(.*?)</script>`)
@@ -47,19 +48,53 @@ func NewClient() *Client {
 
 func NewClientWithURLs(apiBaseURL, webBaseURL string) *Client {
 	jar, _ := cookiejar.New(nil)
-	return &Client{
-		httpClient: &http.Client{
-			Timeout: 15 * time.Second,
-			Jar:     jar,
-		},
+	c := &Client{
 		apiBaseURL: strings.TrimRight(apiBaseURL, "/"),
 		webBaseURL: strings.TrimRight(webBaseURL, "/"),
 	}
+	c.httpClient = &http.Client{
+		Timeout: 15 * time.Second,
+		Jar:     jar,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 5 {
+				return fmt.Errorf("stopped after 5 redirects")
+			}
+			if !c.isAllowedTarget(req.URL) {
+				return fmt.Errorf("blocked redirect to disallowed host %q", req.URL.Host)
+			}
+			return nil
+		},
+	}
+	return c
+}
+
+func (c *Client) isAllowedTarget(u *url.URL) bool {
+	if u == nil {
+		return false
+	}
+	scheme := strings.ToLower(u.Scheme)
+	host := strings.ToLower(u.Hostname())
+	if scheme == "https" && (IsAllowedHost(host) || host == "api.edition.in") {
+		return true
+	}
+	for _, base := range []string{c.apiBaseURL, c.webBaseURL} {
+		if base == "" {
+			continue
+		}
+		if bu, err := url.Parse(base); err == nil &&
+			strings.EqualFold(bu.Scheme, u.Scheme) &&
+			strings.EqualFold(bu.Host, u.Host) {
+			return true
+		}
+	}
+	return false
 }
 
 func (c *Client) SetCookieOverride(cookie string) {
+	jar, _ := cookiejar.New(nil)
 	c.mu.Lock()
 	c.cookieOverride = strings.TrimSpace(cookie)
+	c.httpClient.Jar = jar
 	c.mu.Unlock()
 }
 
@@ -206,7 +241,21 @@ func (c *Client) FetchShowtimes(ctx context.Context, cityName, citySlug string, 
 }
 
 func (c *Client) FetchSSRPage(ctx context.Context, pageURL string) ([]byte, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, pageURL, nil)
+	u, err := url.Parse(strings.TrimSpace(pageURL))
+	if err != nil {
+		return nil, fmt.Errorf("invalid District SSR URL: %w", err)
+	}
+	targetURL := pageURL
+	if strings.EqualFold(u.Scheme, "https") && IsAllowedHost(u.Hostname()) && u.User == nil {
+		if c.webBaseURL == "" {
+			return nil, fmt.Errorf("district webBaseURL is not configured")
+		}
+		targetURL = c.webBaseURL + u.EscapedPath()
+	} else if !c.isAllowedTarget(u) || u.User != nil {
+		return nil, fmt.Errorf("disallowed District SSR URL host %q", u.Host)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, targetURL, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -351,11 +400,21 @@ func parseRetryAfter(val string) time.Duration {
 	if val == "" {
 		return 0
 	}
-	if secs, err := strconv.Atoi(val); err == nil && secs > 0 {
+	if secs, err := strconv.ParseInt(val, 10, 64); err == nil {
+		if secs <= 0 {
+			return 0
+		}
+		maxSecs := int64(maxRetryAfter / time.Second)
+		if secs >= maxSecs {
+			return maxRetryAfter
+		}
 		return time.Duration(secs) * time.Second
 	}
 	if t, err := http.ParseTime(val); err == nil {
 		if d := time.Until(t); d > 0 {
+			if d > maxRetryAfter {
+				return maxRetryAfter
+			}
 			return d
 		}
 	}

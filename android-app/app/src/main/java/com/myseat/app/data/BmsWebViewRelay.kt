@@ -209,6 +209,8 @@ class BmsWebViewRelay(
         val wv = WebView(appContext).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
             settings.loadsImagesAutomatically = false
             settings.blockNetworkImage = true
             addJavascriptInterface(FetchBridge(), BRIDGE_NAME)
@@ -267,20 +269,13 @@ class BmsWebViewRelay(
                 if (fallback != null) {
                     if (isBmsWebHost(fallback)) {
                         redirectDeferred?.complete(fallback)
-                    } else if (fallback.startsWith("http://", ignoreCase = true) ||
-                        fallback.startsWith("https://", ignoreCase = true)
-                    ) {
+                    } else if (isAllowedRelayHost(fallback)) {
                         view?.loadUrl(fallback)
                     }
                 }
                 return true
             }
-            if (!nextUrl.startsWith("http://", ignoreCase = true) &&
-                !nextUrl.startsWith("https://", ignoreCase = true)
-            ) {
-                return true
-            }
-            return false
+            return !isAllowedRelayHost(nextUrl)
         }
     }
 
@@ -335,8 +330,19 @@ class BmsWebViewRelay(
         }
 
         internal fun isBmsWebHost(url: String): Boolean {
-            val host = runCatching { URI(url).host?.lowercase() }.getOrNull() ?: return false
+            val parsed = runCatching { java.net.URL(url) }.getOrNull() ?: return false
+            if (!parsed.protocol.equals("https", ignoreCase = true)) return false
+            val host = parsed.host?.lowercase() ?: return false
             return host == "in.bookmyshow.com" || host == "www.bookmyshow.com"
+        }
+
+        internal fun isAllowedRelayHost(url: String): Boolean {
+            val parsed = runCatching { java.net.URL(url) }.getOrNull() ?: return false
+            if (!parsed.protocol.equals("https", ignoreCase = true)) return false
+            val host = parsed.host?.lowercase() ?: return false
+            return host == "bookmy.show" ||
+                host == "bookmyshow.com" ||
+                host.endsWith(".bookmyshow.com")
         }
 
         private fun encodeComponent(value: String): String =

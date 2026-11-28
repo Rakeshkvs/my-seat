@@ -55,7 +55,8 @@ func NewFCMClient(serviceAccountPath string, tokenLookup func(ctx context.Contex
 		return nil, fmt.Errorf("service account missing project_id")
 	}
 
-	creds, err := google.CredentialsFromJSON(context.Background(), raw, fcmScope)
+	oauthCtx := context.WithValue(context.Background(), oauth2.HTTPClient, &http.Client{Timeout: 15 * time.Second})
+	creds, err := google.CredentialsFromJSON(oauthCtx, raw, fcmScope)
 	if err != nil {
 		return nil, fmt.Errorf("load google credentials: %w", err)
 	}

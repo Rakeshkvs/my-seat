@@ -392,9 +392,9 @@ func TestAPI_DistrictDiscoveryAndResolveShare(t *testing.T) {
 		t.Fatalf("unexpected district movie resolve: %+v", resMovie)
 	}
 
-	// Live SSR fetch against httptest server (URL query/path includes district.in)
+	// Live SSR fetch against httptest server via canonical www.district.in URL (rewritten to client webBaseURL)
 	resp, raw = doReq(t, http.MethodPost, ts.URL+"/api/resolve-share", tok, model.ResolveShareRequest{
-		URL:      distUpstream.URL + "/movies/aakasamlo-oka-tara-movie-tickets-MV203295?from=district.in",
+		URL:      "https://www.district.in/movies/aakasamlo-oka-tara-movie-tickets-MV203295",
 		City:     "Hyderabad",
 		CitySlug: "hyderabad",
 	})
@@ -403,6 +403,21 @@ func TestAPI_DistrictDiscoveryAndResolveShare(t *testing.T) {
 	}
 	if requestedSSRPath != "/movies/aakasamlo-oka-tara-movie-tickets-in-hyderabad-MV203295" {
 		t.Fatalf("expected canonical -in-hyderabad path, got %q", requestedSSRPath)
+	}
+
+	// Reject SSRF host-spoofing attempts with district.in in query/subdomain or non-https scheme
+	for _, badURL := range []string{
+		distUpstream.URL + "/movies/aakasamlo-oka-tara-movie-tickets-MV203295?from=district.in",
+		"http://169.254.169.254/latest/meta-data-CD1?district.in",
+		"https://evil-district.in/movies/x-MV1",
+		"http://www.district.in/movies/x-MV1",
+	} {
+		resp, _ = doReq(t, http.MethodPost, ts.URL+"/api/resolve-share", tok, model.ResolveShareRequest{
+			URL: badURL,
+		})
+		if resp.StatusCode != http.StatusBadRequest {
+			t.Fatalf("expected 400 for spoofed URL %q, got %d", badURL, resp.StatusCode)
+		}
 	}
 
 	// Resolve District cinema SSR

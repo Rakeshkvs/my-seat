@@ -7,6 +7,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"sync"
 	"time"
@@ -18,7 +19,10 @@ import (
 	"myseat/internal/store"
 )
 
-const maxRequestBodyBytes = 4 << 20
+const (
+	maxRequestBodyBytes = 4 << 20
+	maxBulkShows        = 500
+)
 
 type Server struct {
 	store       *store.Store
@@ -84,6 +88,7 @@ func (s *Server) Handler() http.Handler {
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasPrefix(r.URL.Path, "/api/") && !s.authorized(r) {
+			w.Header().Set("Connection", "close")
 			writeError(w, http.StatusUnauthorized, "unauthorized")
 			return
 		}
@@ -365,9 +370,14 @@ func (s *Server) handleResolveShare(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	lowerURL := strings.ToLower(rawURL)
+	parsedShare, err := parseHTTPSURL(rawURL)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "unsupported share URL")
+		return
+	}
+	shareHost := strings.ToLower(parsedShare.Hostname())
 	switch {
-	case strings.Contains(lowerURL, "district.in"):
+	case district.IsAllowedHost(shareHost):
 		kind, _, _, parsedSlug, canonicalURL, err := district.ParseShareURL(rawURL)
 		if err != nil {
 			writeError(w, http.StatusBadRequest, err.Error())
@@ -431,7 +441,7 @@ func (s *Server) handleResolveShare(w http.ResponseWriter, r *http.Request) {
 			Showtimes:  showtimes,
 		})
 
-	case strings.Contains(lowerURL, "bookmyshow.com") || strings.Contains(lowerURL, "bookmy.show"):
+	case isBMSHost(shareHost):
 		kind, eventCode, venueCode, _, dateCode, parsedSlug, err := bms.ParseShareURL(rawURL)
 		if err != nil {
 			writeError(w, http.StatusBadRequest, err.Error())
@@ -497,10 +507,15 @@ func (s *Server) handleWatchesBulk(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "shows is required")
 		return
 	}
+	if len(req.Shows) > maxBulkShows {
+		writeError(w, http.StatusBadRequest, "too many shows in one request")
+		return
+	}
 	for _, sh := range req.Shows {
 		if (sh.Provider != model.ProviderBMS && sh.Provider != model.ProviderDistrict) ||
 			strings.TrimSpace(sh.VenueCode) == "" ||
-			strings.TrimSpace(sh.SessionID) == "" {
+			strings.TrimSpace(sh.SessionID) == "" ||
+			hasHeaderControlChars(sh.VenueCode) {
 			writeError(w, http.StatusBadRequest, "each show must have valid provider, venueCode, and sessionId")
 			return
 		}
@@ -748,6 +763,10 @@ func (s *Server) handleUpdateCookies(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "provider must be 'bms' or 'district'")
 		return
 	}
+	if hasHeaderControlChars(req.Cookie) {
+		writeError(w, http.StatusBadRequest, "cookie contains invalid control characters")
+		return
+	}
 
 	if err := s.store.SetProviderCookie(r.Context(), provider, req.Cookie); err != nil {
 		writeError(w, http.StatusInternalServerError, err.Error())
@@ -838,6 +857,27 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
+}
+
+func parseHTTPSURL(raw string) (*url.URL, error) {
+	trimmed := strings.TrimSpace(raw)
+	if !strings.Contains(trimmed, "://") {
+		trimmed = "https://" + trimmed
+	}
+	u, err := url.Parse(trimmed)
+	if err != nil || !strings.EqualFold(u.Scheme, "https") || u.User != nil || u.Hostname() == "" {
+		return nil, errors.New("invalid https url")
+	}
+	return u, nil
+}
+
+func isBMSHost(host string) bool {
+	h := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(host)), "www.")
+	return h == "bookmy.show" || h == "in.bookmyshow.com" || h == "bookmyshow.com"
+}
+
+func hasHeaderControlChars(s string) bool {
+	return strings.ContainsAny(s, "\r\n\x00")
 }
 
 func writeError(w http.ResponseWriter, status int, msg string) {

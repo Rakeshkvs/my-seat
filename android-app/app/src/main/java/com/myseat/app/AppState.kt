@@ -533,6 +533,10 @@ class AppState(
     }
 
     fun openSharedUrl(url: String) {
+        if (!isAllowedShareUrl(url)) {
+            openInvalidShare(url)
+            return
+        }
         currentSettings = settingsStore.load()
         val homeCity = currentSettings.toCityDto()
         cachedShowsByKey.clear()
@@ -1221,6 +1225,9 @@ class AppState(
                         errorMessage = ""
                     )
                     targetUrl = bmsRelay.resolveRedirectUrl(url)
+                    if (!isAllowedShareUrl(targetUrl)) {
+                        throw IllegalArgumentException("Redirected URL is not a valid BookMyShow or District link")
+                    }
                 }
 
                 addWatchState = addWatchState.copy(
@@ -1686,33 +1693,38 @@ class AppState(
 
         internal fun todayIstIso(): String = LocalDate.now(IST_ZONE).format(ISO_DATE)
 
-        internal fun isBmsUrl(url: String): Boolean {
+        private fun extractHttpsHost(url: String): String? {
             val trimmed = url.trim()
-            val host = try {
-                URI(trimmed).host?.lowercase(Locale.US)
+            val parsed = try {
+                java.net.URL(trimmed)
             } catch (_: Exception) {
-                null
+                return null
             }
-            if (!host.isNullOrBlank()) {
-                return host.contains("bookmyshow.com") || host.contains("bookmy.show")
-            }
-            val lower = trimmed.lowercase(Locale.US)
-            return lower.contains("bookmyshow.com") || lower.contains("bookmy.show")
+            if (!parsed.protocol.equals("https", ignoreCase = true)) return null
+            if (!parsed.userInfo.isNullOrEmpty()) return null
+            return parsed.host?.lowercase(Locale.US)?.takeIf { it.isNotBlank() }
+        }
+
+        internal fun isBmsUrl(url: String): Boolean {
+            val host = extractHttpsHost(url) ?: return false
+            return host == "bookmy.show" ||
+                host == "in.bookmyshow.com" ||
+                host == "bookmyshow.com" ||
+                host == "www.bookmyshow.com"
         }
 
         internal fun isBmsShortUrl(url: String): Boolean {
-            val trimmed = url.trim()
-            val host = try {
-                URI(trimmed).host?.lowercase(Locale.US)
-            } catch (_: Exception) {
-                null
-            }
-            if (!host.isNullOrBlank()) {
-                return host == "bookmy.show" || host.endsWith(".bookmy.show")
-            }
-            val lower = trimmed.lowercase(Locale.US)
-            return lower.contains("://bookmy.show") || lower.contains(".bookmy.show/")
+            val host = extractHttpsHost(url) ?: return false
+            return host == "bookmy.show"
         }
+
+        internal fun isDistrictUrl(url: String): Boolean {
+            val host = extractHttpsHost(url) ?: return false
+            return host == "district.in" || host == "www.district.in"
+        }
+
+        internal fun isAllowedShareUrl(url: String): Boolean =
+            isBmsUrl(url) || isDistrictUrl(url)
 
         internal fun filterShowsByDateIfPresent(
             shows: List<DiscoveredShowtimeDTO>,

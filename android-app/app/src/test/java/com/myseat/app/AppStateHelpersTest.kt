@@ -122,6 +122,12 @@ class AppStateHelpersTest {
 
         assertFalse(AppState.isBmsUrl(evilRedirect))
         assertFalse(AppState.isBmsShortUrl(evilRedirect))
+
+        assertTrue(AppState.isAllowedShareUrl("https://www.district.in/movies/foo-MV123"))
+        assertTrue(AppState.isAllowedShareUrl("https://bookmy.show/o/abc"))
+        assertFalse(AppState.isAllowedShareUrl("http://169.254.169.254/x-CD1?district.in"))
+        assertFalse(AppState.isAllowedShareUrl("https://evil.example/?u=district.in"))
+        assertFalse(AppState.isAllowedShareUrl("http://in.bookmyshow.com/movies/hyderabad/x/ET1"))
     }
 
     @Test

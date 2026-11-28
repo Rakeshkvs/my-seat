@@ -16,6 +16,11 @@ var (
 	errSeatLayout = errors.New("District seat-layout URLs cannot be resolved directly; share the movie or theater page instead")
 )
 
+func IsAllowedHost(host string) bool {
+	h := strings.ToLower(strings.TrimSpace(host))
+	return h == "district.in" || h == "www.district.in"
+}
+
 func ParseShareURL(rawURL string) (kind, contentID, cinemaID, citySlug, canonicalURL string, err error) {
 	trimmed := strings.TrimSpace(rawURL)
 	if trimmed == "" {
@@ -29,16 +34,19 @@ func ParseShareURL(rawURL string) (kind, contentID, cinemaID, citySlug, canonica
 	if err != nil {
 		return "", "", "", "", "", fmt.Errorf("invalid District URL: %w", err)
 	}
+	scheme := strings.ToLower(u.Scheme)
+	if scheme != "https" {
+		return "", "", "", "", "", fmt.Errorf("unsupported District URL scheme %q", u.Scheme)
+	}
+	if !IsAllowedHost(u.Hostname()) || u.User != nil {
+		return "", "", "", "", "", fmt.Errorf("unsupported District host %q", u.Hostname())
+	}
 	if strings.Contains(strings.ToLower(u.Path), "/seat-layout/") {
 		return "", "", "", "", "", errSeatLayout
 	}
 
 	cleanPath := strings.TrimRight(u.Path, "/")
-	scheme := strings.ToLower(u.Scheme)
-	if scheme == "" {
-		scheme = "https"
-	}
-	canonicalURL = scheme + "://" + strings.ToLower(u.Host) + cleanPath
+	canonicalURL = "https://www.district.in" + cleanPath
 
 	if m := movieIDRe.FindStringSubmatch(cleanPath); len(m) == 2 {
 		kind = "movie"

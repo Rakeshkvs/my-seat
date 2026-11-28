@@ -13,11 +13,16 @@ ExecStart=/opt/myseat/myseat-server
 Restart=always
 RestartSec=5
 MemoryMax=256M
+UMask=0077
 NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/myseat
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ReadWritePaths=/opt/myseat/data
 StandardOutput=journal
 StandardError=journal
 

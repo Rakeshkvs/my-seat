@@ -26,7 +26,8 @@ for port in 80 443; do
 done
 netfilter-persistent save
 
-install -d -o ubuntu -g ubuntu -m 0755 /opt/myseat /opt/myseat/data
+install -d -o root -g ubuntu -m 0750 /opt/myseat
+install -d -o ubuntu -g ubuntu -m 0700 /opt/myseat/data
 
 if [ -f "${SCRIPT_DIR}/myseat.service" ]; then
   install -m 0644 "${SCRIPT_DIR}/myseat.service" /etc/systemd/system/myseat.service
@@ -37,16 +38,23 @@ if [ -f "${SCRIPT_DIR}/Caddyfile" ]; then
 fi
 
 if [ ! -f /opt/myseat/.env ] && [ -f "${SCRIPT_DIR}/env.example" ]; then
-  install -o ubuntu -g ubuntu -m 0600 "${SCRIPT_DIR}/env.example" /opt/myseat/.env
+  install -o root -g ubuntu -m 0640 "${SCRIPT_DIR}/env.example" /opt/myseat/.env
+elif [ -f /opt/myseat/.env ]; then
+  chown root:ubuntu /opt/myseat/.env
+  chmod 0640 /opt/myseat/.env
 fi
 
 if [ -f /opt/myseat/.env ]; then
   myseat_domain="$(awk -F= '/^[[:space:]]*MYSEAT_DOMAIN[[:space:]]*=/{sub(/^[^=]*=/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); gsub(/^["'\'']|["'\'']$/, ""); print; exit}' /opt/myseat/.env || true)"
   if [ -n "$myseat_domain" ] && [ "$myseat_domain" != "myseat.example.com" ]; then
+    if [[ ! "$myseat_domain" =~ ^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+$ ]]; then
+      echo "ERROR: MYSEAT_DOMAIN in /opt/myseat/.env is not a valid DNS hostname" >&2
+      exit 1
+    fi
     install -d -m 0755 /etc/systemd/system/caddy.service.d
     cat > /etc/systemd/system/caddy.service.d/myseat.conf <<EOF
 [Service]
-Environment=MYSEAT_DOMAIN=${myseat_domain}
+Environment="MYSEAT_DOMAIN=${myseat_domain}"
 EOF
     chmod 0644 /etc/systemd/system/caddy.service.d/myseat.conf
   fi

@@ -3,11 +3,17 @@ package bms
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"time"
 
 	"myseat/internal/model"
+)
+
+const (
+	maxSeatRows  = 200
+	maxSeatCells = 20000
 )
 
 type areaMeta struct {
@@ -44,6 +50,7 @@ func ParseSeatLayout(strData string, areaPrices map[string]float64, fetchedAtMs 
 	unknownCodes := []string{}
 	hasUnknown := false
 	maxCols := 0
+	totalCells := 0
 	pendingGap := false
 
 	for _, rawRow := range strings.Split(sections[1], "|") {
@@ -65,6 +72,11 @@ func ParseSeatLayout(strData string, areaPrices map[string]float64, fetchedAtMs 
 			}
 			continue
 		}
+
+		if len(rows) >= maxSeatRows || totalCells+len(tokens) > maxSeatCells {
+			return nil, fmt.Errorf("bms seat layout exceeds safe bounds (rows=%d cells=%d)", len(rows)+1, totalCells+len(tokens))
+		}
+		totalCells += len(tokens)
 
 		if pendingGap && len(rows) > 0 {
 			rows[len(rows)-1].AisleGapAfter = true
@@ -117,6 +129,9 @@ func ParseSeatLayout(strData string, areaPrices map[string]float64, fetchedAtMs 
 
 		meta := areaMap[rowAreaID]
 		price := lookupAreaPrice(areaPrices, meta.CatCode, meta.Label)
+		if math.IsNaN(price) || math.IsInf(price, 0) || price < 0 {
+			price = 0
+		}
 
 		rows = append(rows, model.SeatRow{
 			AreaLabel: meta.Label,
@@ -350,6 +365,7 @@ type showtimesByEventPayload struct {
 				ShowDateCode string `json:"ShowDateCode"`
 				ShowTimeCode string `json:"ShowTimeCode"`
 				ShowTime     string `json:"ShowTime"`
+				Attributes   string `json:"Attributes"`
 				Categories   []struct {
 					AreaCatCode string `json:"AreaCatCode"`
 					CurPrice    string `json:"CurPrice"`
@@ -485,6 +501,7 @@ func ParseShowtimesByEvent(rawJSON []byte, city, citySlug, regionCode string) (s
 				DateCode:    dateCode,
 				Format:      cm.Format,
 				Language:    cm.Lang,
+				ScreenNote:  strings.TrimSpace(st.Attributes),
 				AreaPrices:  areaPrices,
 			})
 		}
@@ -510,6 +527,7 @@ type seatLayoutPrimaryPayload struct {
 			ShowDateCode string `json:"showDateCode"`
 			ShowTimeCode string `json:"showTimeCode"`
 			ShowTime     string `json:"showTime"`
+			Attributes   string `json:"attributes"`
 			Categories   []struct {
 				CurPrice    string `json:"curPrice"`
 				AreaCatCode string `json:"areaCatCode"`
@@ -590,6 +608,7 @@ func ParseSeatLayoutPrimary(rawJSON []byte, city, citySlug, regionCode string) (
 			DateCode:    dateCode,
 			Format:      strings.TrimSpace(ed.EventDimension),
 			Language:    strings.TrimSpace(ed.EventLang),
+			ScreenNote:  strings.TrimSpace(st.Attributes),
 			AreaPrices:  areaPrices,
 		})
 	}

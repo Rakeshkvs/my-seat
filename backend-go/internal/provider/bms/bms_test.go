@@ -207,6 +207,12 @@ func TestFetchSeatLayout_ExpiredAnd429AndHeaders(t *testing.T) {
 	if err == nil || showEnded || status != 429 || retryAfter != 3540*time.Second {
 		t.Fatalf("429: status=%d retryAfter=%v showEnded=%v err=%v", status, retryAfter, showEnded, err)
 	}
+	if got := parseRetryAfter("31536000", time.Now()); got != maxRetryAfter {
+		t.Fatalf("parseRetryAfter huge secs = %v, want %v", got, maxRetryAfter)
+	}
+	if got := parseRetryAfter("999999999999999999", time.Now()); got != maxRetryAfter {
+		t.Fatalf("parseRetryAfter overflow secs = %v, want %v", got, maxRetryAfter)
+	}
 }
 
 func TestParseDiscoverRegions(t *testing.T) {
@@ -316,6 +322,9 @@ func TestParseShowtimesByEvent(t *testing.T) {
 	}
 	if found == nil {
 		t.Fatalf("ACAS session 40654 not found")
+	}
+	if found.ScreenNote != "LASER DOLBY DIGITAL 7.1" {
+		t.Fatalf("ACAS 40654 ScreenNote = %q, want LASER DOLBY DIGITAL 7.1", found.ScreenNote)
 	}
 	if found.VenueName != "AAA Cinemas: Ameerpet" {
 		t.Fatalf("VenueName = %q", found.VenueName)

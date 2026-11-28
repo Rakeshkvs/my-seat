@@ -490,7 +490,7 @@ func (s *Store) ListActiveShowsAndWatches(ctx context.Context) ([]*model.Tracked
 	}
 
 	showRows, err := s.db.QueryContext(ctx, `
-		SELECT DISTINCT `+prefixedShowColumns("ts")+`
+		SELECT DISTINCT `+prefixedShowColumnsNoSeatMap("ts")+`
 		FROM tracked_shows ts
 		INNER JOIN watches w ON w.show_id = ts.show_id
 		WHERE w.status = ?
@@ -729,11 +729,11 @@ func (s *Store) UpdateShowPollState(ctx context.Context, show *model.TrackedShow
 			last_http_status = ?,
 			last_error = ?,
 			next_poll_ms = ?,
-			cached_seat_map_json = ?
+			cached_seat_map_json = CASE WHEN ? != '' THEN ? ELSE cached_seat_map_json END
 		WHERE show_id = ?
 	`, show.ConsecutiveFailures, boolToInt(show.FailureAlertSent),
 		show.LastCheckedMs, show.LastHttpStatus, show.LastError,
-		show.NextPollMs, seatMapJSON, show.ShowID)
+		show.NextPollMs, seatMapJSON, seatMapJSON, show.ShowID)
 	if err != nil {
 		return err
 	}
@@ -1030,9 +1030,13 @@ const showtimeWatchColumns = `id, provider, movie_group_key, movie_title, movie_
 
 const showColumns = `show_id, provider, movie_title, movie_id, content_id, city, city_slug, city_id, region_code, venue_name, venue_code, session_id, provider_id, movie_code, format_code, enc_session_id, show_time_ms, show_date, date_code, format, language, area_prices_json, consecutive_failures, failure_alert_sent, last_checked_ms, last_http_status, last_error, next_poll_ms, cached_seat_map_json`
 
-func prefixedShowColumns(alias string) string {
+func prefixedShowColumnsNoSeatMap(alias string) string {
 	cols := strings.Split(showColumns, ", ")
 	for i, c := range cols {
+		if c == "cached_seat_map_json" {
+			cols[i] = "''"
+			continue
+		}
 		cols[i] = alias + "." + c
 	}
 	return strings.Join(cols, ", ")

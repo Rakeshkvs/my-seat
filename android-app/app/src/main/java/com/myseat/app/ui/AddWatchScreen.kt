@@ -74,9 +74,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.myseat.app.model.ChildFormatDTO
 import com.myseat.app.model.CinemaDTO
 import com.myseat.app.model.CityDTO
@@ -958,6 +960,7 @@ private fun TheaterShowtimesCard(
                         )
                     }
                     formatShows.chunked(3).forEach { rowShows ->
+                        val rowHasNote = rowShows.any { it.screenNote.isNotBlank() }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -966,6 +969,8 @@ private fun TheaterShowtimesCard(
                                 val selected = showtimeSelectionKey(show) in selectedKeys
                                 ShowtimeGridTile(
                                     timeText = show.showTimeIst,
+                                    noteText = show.screenNote,
+                                    tall = rowHasNote,
                                     selected = selected,
                                     onClick = { onToggleShowtime(show) },
                                     modifier = Modifier.weight(1f)
@@ -985,6 +990,8 @@ private fun TheaterShowtimesCard(
 @Composable
 private fun ShowtimeGridTile(
     timeText: String,
+    noteText: String,
+    tall: Boolean,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -1005,36 +1012,57 @@ private fun ShowtimeGridTile(
                 MaterialTheme.colorScheme.outlineVariant
             }
         ),
-        modifier = modifier.height(38.dp)
+        modifier = modifier.height(if (tall) 48.dp else 38.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+                .padding(horizontal = 6.dp, vertical = 3.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            if (selected) {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = "Selected",
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(14.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                if (selected) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = "Selected",
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(13.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
+                }
+                Text(
+                    text = timeText,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onSecondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                    maxLines = 1,
+                    softWrap = false
                 )
-                Spacer(modifier = Modifier.width(3.dp))
             }
-            Text(
-                text = timeText,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onSecondaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-                maxLines = 1,
-                softWrap = false
-            )
+            if (noteText.isNotBlank()) {
+                Text(
+                    text = noteText,
+                    fontSize = 9.sp,
+                    lineHeight = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

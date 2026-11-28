@@ -9,6 +9,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/http/cookiejar"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -21,6 +22,7 @@ const (
 	defaultBaseURL = "https://services-in.bookmyshow.com"
 	bmsUserAgent   = "okhttp/4.12.0"
 	maxBodyBytes   = 8 << 20
+	maxRetryAfter  = 1 * time.Hour
 )
 
 type Client struct {
@@ -32,13 +34,27 @@ type Client struct {
 
 func NewClient() *Client {
 	jar, _ := cookiejar.New(nil)
-	return &Client{
-		httpClient: &http.Client{
-			Timeout: 15 * time.Second,
-			Jar:     jar,
-		},
+	c := &Client{
 		baseURL: defaultBaseURL,
 	}
+	c.httpClient = &http.Client{
+		Timeout: 15 * time.Second,
+		Jar:     jar,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 5 {
+				return fmt.Errorf("stopped after 5 redirects")
+			}
+			c.mu.RLock()
+			base := c.baseURL
+			c.mu.RUnlock()
+			bu, err := url.Parse(base)
+			if err != nil || !strings.EqualFold(bu.Scheme, req.URL.Scheme) || !strings.EqualFold(bu.Host, req.URL.Host) {
+				return fmt.Errorf("blocked BMS redirect to disallowed host %q", req.URL.Host)
+			}
+			return nil
+		},
+	}
+	return c
 }
 
 func (c *Client) SetBaseURL(baseURL string) {
@@ -53,9 +69,11 @@ func (c *Client) SetBaseURL(baseURL string) {
 }
 
 func (c *Client) SetCookieOverride(cookie string) {
+	jar, _ := cookiejar.New(nil)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.cookieOverride = strings.TrimSpace(cookie)
+	c.httpClient.Jar = jar
 }
 
 func (c *Client) HasCookieOverride() bool {
@@ -182,9 +200,13 @@ func parseRetryAfter(val string, now time.Time) time.Duration {
 	if val == "" {
 		return 0
 	}
-	if secs, err := strconv.Atoi(val); err == nil {
+	if secs, err := strconv.ParseInt(val, 10, 64); err == nil {
 		if secs <= 0 {
 			return 0
+		}
+		maxSecs := int64(maxRetryAfter / time.Second)
+		if secs >= maxSecs {
+			return maxRetryAfter
 		}
 		return time.Duration(secs) * time.Second
 	}
@@ -192,6 +214,9 @@ func parseRetryAfter(val string, now time.Time) time.Duration {
 		d := t.Sub(now)
 		if d <= 0 {
 			return 0
+		}
+		if d > maxRetryAfter {
+			return maxRetryAfter
 		}
 		return d
 	}

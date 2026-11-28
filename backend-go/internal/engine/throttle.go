@@ -84,6 +84,7 @@ var throttleSteps = []float64{1.0, 1.5, 2.5, 4.0, 6.0}
 const (
 	cleanRecoveryWindow = 10 * time.Minute
 	maxRecentStatuses   = 10
+	maxCooldownDuration = 1 * time.Hour
 )
 
 // UniformThrottleController tracks anti-block backoff multipliers, cooldowns,
@@ -127,7 +128,7 @@ func (c *UniformThrottleController) RecordSuccess(now time.Time, status int) {
 	c.lastError = ""
 	c.appendStatusLocked(status)
 
-	if !c.cooldownUntil.IsZero() && !now.Before(c.cooldownUntil) {
+	if !c.cooldownUntil.IsZero() {
 		c.cooldownUntil = time.Time{}
 	}
 
@@ -150,6 +151,9 @@ func (c *UniformThrottleController) RecordFailure(now time.Time, status int, ret
 	c.appendStatusLocked(status)
 
 	if retryAfter > 0 {
+		if retryAfter > maxCooldownDuration {
+			retryAfter = maxCooldownDuration
+		}
 		until := now.Add(retryAfter)
 		if until.After(c.cooldownUntil) {
 			c.cooldownUntil = until

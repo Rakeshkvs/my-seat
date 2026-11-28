@@ -149,6 +149,7 @@ data class DiscoveredShowtimeDTO(
     val dateCode: String = "",
     val format: String = "",
     val language: String = "",
+    val screenNote: String = "",
     val areaPrices: Map<String, Double> = emptyMap()
 )
 

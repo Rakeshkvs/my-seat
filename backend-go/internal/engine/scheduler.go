@@ -248,6 +248,7 @@ func (s *Scheduler) Tick(ctx context.Context) {
 		return due[i].show.ShowID < due[j].show.ShowID
 	})
 
+dueLoop:
 	for _, item := range due {
 		show := item.show
 		if th := s.throttles[show.Provider]; th != nil && !th.CanPoll(now) {
@@ -258,7 +259,7 @@ func (s *Scheduler) Tick(ctx context.Context) {
 		select {
 		case s.globalSem <- struct{}{}:
 		default:
-			return
+			break dueLoop
 		}
 
 		pSem := s.providerSems[show.Provider]
@@ -388,8 +389,12 @@ func (s *Scheduler) pollAndProcess(ctx context.Context, show *model.TrackedShow)
 		errMsg := res.Err.Error()
 		show.ConsecutiveFailures++
 		show.LastError = errMsg
+		retryAfter := res.RetryAfter
+		if retryAfter > maxCooldownDuration {
+			retryAfter = maxCooldownDuration
+		}
 		if th != nil {
-			th.RecordFailure(now, res.HTTPStatus, res.RetryAfter, errMsg)
+			th.RecordFailure(now, res.HTTPStatus, retryAfter, errMsg)
 		}
 
 		backoff := failureBackoff(show.ConsecutiveFailures)
@@ -398,8 +403,11 @@ func (s *Scheduler) pollAndProcess(ctx context.Context, show *model.TrackedShow)
 			mult = th.Multiplier()
 		}
 		backoff = time.Duration(float64(backoff) * mult)
-		if res.RetryAfter > backoff {
-			backoff = res.RetryAfter
+		if retryAfter > backoff {
+			backoff = retryAfter
+		}
+		if backoff > maxCooldownDuration {
+			backoff = maxCooldownDuration
 		}
 		show.NextPollMs = now.Add(backoff).UnixMilli()
 
