@@ -1,0 +1,42 @@
+# Secrets, keys, credentials (NEVER commit)
+*.key
+*.pub
+*.pem
+*.jks
+*.keystore
+keystore.properties
+**/keystore.properties
+*firebase*.json
+*service-account*.json
+google-services.json
+**/google-services.json
+.env
+.env.*
+
+# Pulled APKs & temporary root probe scripts
+*.apk
+/*.sh
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+.superpowers/
+
+# Go build artifacts & SQLite data
+backend-go/bin/
+backend-go/server
+backend-go/myseat-server
+*.db
+*.db-wal
+*.db-shm
+
+# Android / Gradle build artifacts
+android-app/.kotlin/
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+local.properties
+**/local.properties
+android-app/captures/
+*.iml

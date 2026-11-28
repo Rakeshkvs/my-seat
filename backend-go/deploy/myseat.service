@@ -1,0 +1,25 @@
+[Unit]
+Description=My Seat 24/7 Seat Monitor Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/myseat
+EnvironmentFile=/opt/myseat/.env
+ExecStart=/opt/myseat/myseat-server
+Restart=always
+RestartSec=5
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/myseat
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

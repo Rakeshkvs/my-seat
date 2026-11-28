@@ -1,0 +1,1949 @@
+{
+  "props": {
+    "pageProps": {
+      "type": "cdp_page",
+      "data": {
+        "cinemaId": "1101585",
+        "cityName": "",
+        "cityLabel": "",
+        "cinemaName": "Bhujanga 70mm Hyderabad",
+        "isCSR": false,
+        "shouldIndex": true,
+        "footerSeoData": {
+          "baseUrl": "https://www.district.in",
+          "heading": "Frequently Asked Questions",
+          "items": [
+            {
+              "heading_type": "<h2>Which latest movies are running in {city}?</h2>",
+              "description": "<p>The trending movies now showing in {city} are {movie}. Book best seats on district by choosing the date and picking your favourable time slots.</p>",
+              "configs": {
+                "city": {
+                  "place_holder_data": [
+                    {
+                      "type": "cities",
+                      "id": "663",
+                      "name": "Udgir",
+                      "title": "Udgir",
+                      "url": "#"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "cities",
+                    "genre": "all",
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "language": "all",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_text_only",
+                    "vertical": "movies"
+                  }
+                },
+                "movie": {
+                  "place_holder_data": [
+                    {
+                      "type": "movies",
+                      "id": "176276",
+                      "name": "Ramayana movie",
+                      "title": "Ramayana",
+                      "url": "/movies/ramayana-movie-tickets-MV176276"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "223177",
+                      "name": "Yeh Prem Mol Liya movie",
+                      "title": "Yeh Prem Mol Liya",
+                      "url": "/movies/yeh-prem-mol-liya-movie-tickets-MV223177"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "201788",
+                      "name": "Gunmaaster G9 movie",
+                      "title": "Gunmaaster G9",
+                      "url": "/movies/gunmaaster-g9-movie-tickets-MV201788"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "176735",
+                      "name": "Avengers: Doomsday movie",
+                      "title": "Avengers: Doomsday",
+                      "url": "/movies/avengers-doomsday-movie-tickets-MV176735"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "225928",
+                      "name": "O.M: Operation Mole movie",
+                      "title": "O.M: Operation Mole",
+                      "url": "/movies/o-m-operation-mole-movie-tickets-MV225928"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "196977",
+                      "name": "Bhogi movie",
+                      "title": "Bhogi",
+                      "url": "/movies/bhogi-movie-tickets-MV196977"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "203295",
+                      "name": "Aakasamlo Oka Tara movie",
+                      "title": "Aakasamlo Oka Tara",
+                      "url": "/movies/aakasamlo-oka-tara-movie-tickets-MV203295"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "227790",
+                      "name": "ENE Repeat movie",
+                      "title": "ENE Repeat",
+                      "url": "/movies/ene-repeat-movie-tickets-MV227790"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "207332",
+                      "name": "Dune: Part Three movie",
+                      "title": "Dune: Part Three",
+                      "url": "/movies/dune-part-three-movie-tickets-MV207332"
+                    },
+                    {
+                      "type": "movies",
+                      "id": "239967",
+                      "name": "AOT movie",
+                      "title": "AOT",
+                      "url": "/movies/aot-movie-tickets-MV239967"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "movies",
+                    "count": 10,
+                    "genre": "all",
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "url_format": "2",
+                    "language": "all",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_hyperlink",
+                    "vertical": "movies"
+                  }
+                }
+              },
+              "is_enabled": true,
+              "type": "footer",
+              "titleClassName": "dds-bg-transparent dds-bg-none dds-border-0 dds-border-solid dds-border-transparent dds-border-0"
+            },
+            {
+              "heading_type": "<h2>Movies in {city} by Genre – Action, Comedy, Romance, Thriller & More</h2>",
+              "description": "<p>Discover movies in {city} by your favourite genre — action, comedy, romance, thriller, horror, drama, sci-fi, and family films. Browse genre-wise listings of Bollywood, Hollywood, and regional releases, and book the perfect movie night on District. {movie}</p>",
+              "configs": {
+                "city": {
+                  "place_holder_data": [
+                    {
+                      "type": "cities",
+                      "id": "663",
+                      "name": "Udgir",
+                      "title": "Udgir",
+                      "url": "#"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "cities",
+                    "genre": "all",
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "language": "all",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_text_only",
+                    "vertical": "movies"
+                  }
+                },
+                "movie": {
+                  "place_holder_data": [
+                    {
+                      "type": "genres",
+                      "id": "Action",
+                      "name": "Action",
+                      "title": "Action",
+                      "url": "/movies/action-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Adventure",
+                      "name": "Adventure",
+                      "title": "Adventure",
+                      "url": "/movies/adventure-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Comedy",
+                      "name": "Comedy",
+                      "title": "Comedy",
+                      "url": "/movies/comedy-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Drama",
+                      "name": "Drama",
+                      "title": "Drama",
+                      "url": "/movies/drama-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Horror",
+                      "name": "Horror",
+                      "title": "Horror",
+                      "url": "/movies/horror-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Science Fiction",
+                      "name": "Science Fiction",
+                      "title": "Science Fiction",
+                      "url": "/movies/science-fiction-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Fantasy",
+                      "name": "Fantasy",
+                      "title": "Fantasy",
+                      "url": "/movies/fantasy-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Romance",
+                      "name": "Romance",
+                      "title": "Romance",
+                      "url": "/movies/romance-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Thriller",
+                      "name": "Thriller",
+                      "title": "Thriller",
+                      "url": "/movies/thriller-movies-in-udgir"
+                    },
+                    {
+                      "type": "genres",
+                      "id": "Animation",
+                      "name": "Animation",
+                      "title": "Animation",
+                      "url": "/movies/animation-movies-in-udgir"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "genres",
+                    "count": 10,
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "url_format": "5",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_hyperlink",
+                    "vertical": "movies"
+                  }
+                }
+              },
+              "is_enabled": true,
+              "type": "footer",
+              "titleClassName": "dds-bg-transparent dds-bg-none dds-border-0 dds-border-solid dds-border-transparent dds-border-0"
+            },
+            {
+              "heading_type": "<h2>Movies in {city} by Language – Hindi, English, Marathi, Tamil & Telugu</h2>",
+              "description": "<p>Prefer watching movies in your language? Find the latest Hindi, English, Marathi, Tamil, Telugu, Bengali, Kannada, Malayalam, and Punjabi films playing in {city} theatres right now. Check showtimes and book tickets instantly on District. {movie}</p>",
+              "configs": {
+                "city": {
+                  "place_holder_data": [
+                    {
+                      "type": "cities",
+                      "id": "663",
+                      "name": "Udgir",
+                      "title": "Udgir",
+                      "url": "#"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "cities",
+                    "genre": "all",
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "language": "all",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_text_only",
+                    "vertical": "movies"
+                  }
+                },
+                "movie": {
+                  "place_holder_data": [
+                    {
+                      "type": "language",
+                      "id": "Hindi",
+                      "name": "Hindi",
+                      "title": "Hindi",
+                      "url": "/movies/hindi-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Telugu",
+                      "name": "Telugu",
+                      "title": "Telugu",
+                      "url": "/movies/telugu-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Tamil",
+                      "name": "Tamil",
+                      "title": "Tamil",
+                      "url": "/movies/tamil-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "English",
+                      "name": "English",
+                      "title": "English",
+                      "url": "/movies/english-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Malayalam",
+                      "name": "Malayalam",
+                      "title": "Malayalam",
+                      "url": "/movies/malayalam-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Kannada",
+                      "name": "Kannada",
+                      "title": "Kannada",
+                      "url": "/movies/kannada-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Gujarati",
+                      "name": "Gujarati",
+                      "title": "Gujarati",
+                      "url": "/movies/gujarati-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Punjabi",
+                      "name": "Punjabi",
+                      "title": "Punjabi",
+                      "url": "/movies/punjabi-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Bengali",
+                      "name": "Bengali",
+                      "title": "Bengali",
+                      "url": "/movies/bengali-movies-tickets-in-udgir"
+                    },
+                    {
+                      "type": "language",
+                      "id": "Marathi",
+                      "name": "Marathi",
+                      "title": "Marathi",
+                      "url": "/movies/marathi-movies-tickets-in-udgir"
+                    }
+                  ],
+                  "req_configs": {
+                    "type": "language",
+                    "count": 10,
+                    "genre": "all",
+                    "city_id": "663",
+                    "context": "user_city_id",
+                    "url_format": "6",
+                    "lat": 18.39916340256961,
+                    "long": 77.1106891730729,
+                    "city_key": "udgir",
+                    "content_type": "dynamic_hyperlink",
+                    "vertical": "movies"
+                  }
+                }
+              },
+              "is_enabled": true,
+              "type": "footer",
+              "titleClassName": "dds-bg-transparent dds-bg-none dds-border-0 dds-border-solid dds-border-transparent dds-border-0"
+            },
+            {
+              "heading_type": "<h2>Explore the Best Movies Currently Showing in Popular Cities!</h2>",
+              "description": "<p>From the heart of Bollywood in <a href=\"https://www.district.in/movies/mumbai-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Mumbai</a>&nbsp;to the cultural richness of&nbsp;<a href=\"https://www.district.in/movies/delhi-ncr-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Delhi NCR</a>&nbsp;and the tech-driven vibes of&nbsp;<a href=\"https://www.district.in/movies/bengaluru-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Bengaluru</a>, catch the latest movies in your city. Discover top-rated movies in&nbsp;<a href=\"https://www.district.in/movies/hyderabad-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Hyderabad</a>, enjoy cinematic experiences with&nbsp;<a href=\"https://www.district.in/movies/chennai-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Chennai</a>&nbsp;and&nbsp;<a href=\"https://www.district.in/movies/pune-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Pune</a>, or dive into regional hits through&nbsp;<a href=\"https://www.district.in/movies/kolkata-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Kolkata</a>&nbsp;and&nbsp;<a href=\"https://www.district.in/movies/ahmedabad-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Ahmedabad</a>. Explore stories from the heartland with&nbsp;<a href=\"https://www.district.in/movies/jaipur-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Jaipur</a>,&nbsp;<a href=\"https://www.district.in/movies/lucknow-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Lucknow</a>, and&nbsp;<a href=\"https://www.district.in/movies/indore-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Indore</a>. For movie lovers in Andhra Pradesh and Telangana, check out&nbsp;<a href=\"https://www.district.in/movies/vizag-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">movies in Vizag</a>,&nbsp;<a href=\"https://www.district.in/movies/guntur-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Guntur</a>,&nbsp;<a href=\"https://www.district.in/movies/vijayawada-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Vijayawada</a>,&nbsp;<a href=\"https://www.district.in/movies/nellore-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Nellore</a>,&nbsp;<a href=\"https://www.district.in/movies/anantapur-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Anantapur</a>,&nbsp;<a href=\"https://www.district.in/movies/kurnool-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Kurnool</a>, and&nbsp;<a href=\"https://www.district.in/movies/kakinada-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Kakinada</a>. Down south, enjoy movies in Trivandrum, while western India awaits with movies in&nbsp;<a href=\"https://www.district.in/movies/surat-movie-tickets\" rel=\"noopener noreferrer\" target=\"_blank\">Surat</a>. No matter where you are, every city has a screen waiting for you.</p>",
+              "is_enabled": true,
+              "type": "footer",
+              "titleClassName": "dds-bg-transparent dds-bg-none dds-border-0 dds-border-solid dds-border-transparent dds-border-0"
+            }
+          ],
+          "snippet_type": "rail_type_seo_footer_v2",
+          "rail_type": "rail_type_seo_footer_v2",
+          "showJsonLd": false
+        },
+        "serverState": {
+          "1101585": {
+            "serverTime": 1795866937,
+            "meta": {
+              "cinema": {
+                "id": 1101585,
+                "pid": 2706,
+                "name": "Bhujanga 70MM, Hyderabad",
+                "label": "Bhujanga 70MM, Hyderabad",
+                "address": "B 10, Pipe Line Road, Phase 1, Shapur Nagar, IDA Jeedimetla, Phase 1, Hyderabad, Telangana 500055, India",
+                "lat": 17.512203,
+                "lon": 78.448605,
+                "cinemaLogoUrl": "https://cdn.district.in/movies-assets/images/cinema/Theatre%403x-a4b1cf60-676c-11ef-8bfd-85c2f3bcaac6.png",
+                "carouselAttachments": [],
+                "mTkt": 0,
+                "sTop": 0,
+                "isMerchantCancellable": 0,
+                "isModifiable": 0,
+                "userPref": 0,
+                "amenitiesOrder": [],
+                "amenities": {},
+                "cinemaDegraded": false,
+                "cinemaDisabled": false,
+                "timeZone": "Asia/Kolkata",
+                "currencySymbol": "₹",
+                "currencyCode": "INR"
+              },
+              "amenities": [],
+              "movies": [
+                {
+                  "id": "OB8RKO",
+                  "frmtId": "sv5grplfik",
+                  "label": "Bhogi",
+                  "name": "Bhogi",
+                  "lang": "Telugu",
+                  "scrnFmt": "2D",
+                  "trailer": "https://youtu.be/dWOYaZ2gb9I",
+                  "censor": "A",
+                  "duration": 154,
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                  "contentId": 196977
+                },
+                {
+                  "id": "OBD9E8",
+                  "frmtId": "wytk0xg7f7s",
+                  "label": "Aakasamlo Oka Tara",
+                  "name": "Aakasamlo Oka Tara",
+                  "lang": "Telugu",
+                  "scrnFmt": "2D",
+                  "trailer": "https://youtu.be/hXPXHfgHvzU",
+                  "censor": "UA13+",
+                  "duration": 159,
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                  "contentId": 203295
+                }
+              ],
+              "groupedMovies": [
+                {
+                  "contentId": 196977,
+                  "label": "Bhogi",
+                  "name": "Bhogi",
+                  "censor": "A",
+                  "duration": 154,
+                  "grn": [
+                    "Period",
+                    "Drama",
+                    "Action"
+                  ],
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                  "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                  "releaseDate": "2026-11-27",
+                  "totalSessionCount": 1,
+                  "scrnFmt": [
+                    "2D"
+                  ],
+                  "rnr": {
+                    "hasUReview": 0,
+                    "rating": []
+                  },
+                  "languageFormatGroups": [
+                    {
+                      "lang": "Telugu",
+                      "fmtGrpId": "sv5grplfik",
+                      "totalSessionCount": 1,
+                      "screenFormats": [
+                        {
+                          "movieCode": "OB8RKO",
+                          "scrnFmt": "2D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "contentId": 203295,
+                  "label": "Aakasamlo Oka Tara",
+                  "name": "Aakasamlo Oka Tara",
+                  "censor": "UA13+",
+                  "duration": 159,
+                  "grn": [
+                    "Drama",
+                    "Romance"
+                  ],
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                  "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                  "releaseDate": "2026-11-20",
+                  "totalSessionCount": 1,
+                  "scrnFmt": [
+                    "2D"
+                  ],
+                  "rnr": {
+                    "hasUReview": 0,
+                    "rating": []
+                  },
+                  "languageFormatGroups": [
+                    {
+                      "lang": "Telugu",
+                      "fmtGrpId": "wytk0xg7f7s",
+                      "totalSessionCount": 1,
+                      "screenFormats": [
+                        {
+                          "movieCode": "OBD9E8",
+                          "scrnFmt": "2D"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "filterData": {
+                "minPrice": 50,
+                "maxPrice": 175,
+                "premium": false,
+                "mLangs": [
+                  "Telugu"
+                ],
+                "scnFrmts": [
+                  "2D"
+                ]
+              },
+              "quickFilterData": {
+                "mLangs": [],
+                "scnFrmts": [
+                  "2D"
+                ],
+                "premium": false,
+                "hasNewRelease": false,
+                "showTimeBuckets": [
+                  {
+                    "sTime": "18:00",
+                    "eTime": "23:59",
+                    "desc": "6 PM To 12 AM",
+                    "dText": "After 6 PM",
+                    "desc1": "Till 12 AM",
+                    "isEnabled": true
+                  }
+                ]
+              },
+              "filterBuckets": {
+                "timeBuckets": [],
+                "priceBuckets": [
+                  {
+                    "min": "100",
+                    "max": "200",
+                    "desc": "₹ 100 - ₹ 200"
+                  }
+                ],
+                "showTimeBuckets": [
+                  {
+                    "sTime": "00:00",
+                    "eTime": "08:00",
+                    "desc": "12 AM To 8 AM",
+                    "dText": "Early Morning",
+                    "desc1": "Till 8 AM",
+                    "isEnabled": true
+                  },
+                  {
+                    "sTime": "08:00",
+                    "eTime": "12:00",
+                    "desc": "8 AM To 12 PM",
+                    "dText": "Morning",
+                    "desc1": "Till 12 PM",
+                    "isEnabled": true
+                  },
+                  {
+                    "sTime": "12:00",
+                    "eTime": "16:00",
+                    "desc": "12 PM To 4 PM",
+                    "dText": "Afternoon",
+                    "desc1": "Till 4 PM",
+                    "isEnabled": true
+                  },
+                  {
+                    "sTime": "16:00",
+                    "eTime": "19:00",
+                    "desc": "4 PM To 7 PM",
+                    "dText": "Evening",
+                    "desc1": "Till 7 PM",
+                    "isEnabled": true
+                  },
+                  {
+                    "sTime": "19:00",
+                    "eTime": "23:59",
+                    "desc": "7 PM To 12 AM",
+                    "dText": "Night",
+                    "desc1": "Till 12 AM",
+                    "isEnabled": true
+                  }
+                ]
+              }
+            },
+            "data": {
+              "sessionDates": [
+                "2026-11-28",
+                "2026-11-29",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03"
+              ]
+            },
+            "pageData": {
+              "sessions": [
+                {
+                  "sid": "35431__1795869000__156__2324143",
+                  "pid": 2706,
+                  "cid": 1101585,
+                  "mid": "OB8RKO",
+                  "mcd": "Sv5grplFiK",
+                  "fid": "Sv5grplFiK",
+                  "showTime": "2026-11-28T12:30",
+                  "closeTime": "2026-11-28T13:00",
+                  "utcOffset": 330,
+                  "showTimeLocal": "2026-11-28T18:00:00",
+                  "showTimeISO": "2026-11-28T18:00:00+05:30",
+                  "showTimeText": "06:00 PM",
+                  "showDate": "2026-11-28",
+                  "currencySymbol": "₹",
+                  "currencyCode": "INR",
+                  "areas": [
+                    {
+                      "code": "266",
+                      "label": "BALCONY",
+                      "typeCode": "35431__1795869000__156__2324143_BALCONY",
+                      "sType": "fixed",
+                      "sAvail": 195,
+                      "sTotal": 277,
+                      "price": 175,
+                      "statusColor": "G"
+                    },
+                    {
+                      "code": "267",
+                      "label": "BOX",
+                      "typeCode": "35431__1795869000__156__2324143_BOX",
+                      "sType": "fixed",
+                      "sAvail": 0,
+                      "sTotal": 20,
+                      "price": 175,
+                      "statusColor": "D"
+                    },
+                    {
+                      "code": "268",
+                      "label": "FIRST CLASS",
+                      "typeCode": "35431__1795869000__156__2324143_FIRST CLASS",
+                      "sType": "fixed",
+                      "sAvail": 156,
+                      "sTotal": 195,
+                      "price": 150,
+                      "statusColor": "G"
+                    },
+                    {
+                      "code": "269",
+                      "label": "SECOND CLASS",
+                      "typeCode": "35431__1795869000__156__2324143_SECOND CLASS",
+                      "sType": "fixed",
+                      "sAvail": 0,
+                      "sTotal": 0,
+                      "price": 50,
+                      "statusColor": "D"
+                    }
+                  ],
+                  "total": 492,
+                  "avail": 351,
+                  "audi": "BUJANGA THEATRE",
+                  "scrnFmt": "2D",
+                  "lang": "Telugu",
+                  "statusColor": "G",
+                  "sType": 0,
+                  "tags": []
+                },
+                {
+                  "sid": "35464__1795879800__156__2344041",
+                  "pid": 2706,
+                  "cid": 1101585,
+                  "mid": "OBD9E8",
+                  "mcd": "wytk0xg7f7s",
+                  "fid": "wytk0xg7f7s",
+                  "showTime": "2026-11-28T15:30",
+                  "closeTime": "2026-11-28T16:00",
+                  "utcOffset": 330,
+                  "showTimeLocal": "2026-11-28T21:00:00",
+                  "showTimeISO": "2026-11-28T21:00:00+05:30",
+                  "showTimeText": "09:00 PM",
+                  "showDate": "2026-11-28",
+                  "currencySymbol": "₹",
+                  "currencyCode": "INR",
+                  "areas": [
+                    {
+                      "code": "266",
+                      "label": "BALCONY",
+                      "typeCode": "35464__1795879800__156__2344041_BALCONY",
+                      "sType": "fixed",
+                      "sAvail": 191,
+                      "sTotal": 277,
+                      "price": 150,
+                      "statusColor": "G"
+                    },
+                    {
+                      "code": "267",
+                      "label": "BOX",
+                      "typeCode": "35464__1795879800__156__2344041_BOX",
+                      "sType": "fixed",
+                      "sAvail": 0,
+                      "sTotal": 20,
+                      "price": 150,
+                      "statusColor": "D"
+                    },
+                    {
+                      "code": "268",
+                      "label": "FIRST CLASS",
+                      "typeCode": "35464__1795879800__156__2344041_FIRST CLASS",
+                      "sType": "fixed",
+                      "sAvail": 156,
+                      "sTotal": 195,
+                      "price": 100,
+                      "statusColor": "G"
+                    },
+                    {
+                      "code": "269",
+                      "label": "SECOND CLASS",
+                      "typeCode": "35464__1795879800__156__2344041_SECOND CLASS",
+                      "sType": "fixed",
+                      "sAvail": 0,
+                      "sTotal": 0,
+                      "price": 50,
+                      "statusColor": "D"
+                    }
+                  ],
+                  "total": 492,
+                  "avail": 347,
+                  "audi": "BUJANGA THEATRE",
+                  "scrnFmt": "2D",
+                  "lang": "Telugu",
+                  "statusColor": "G",
+                  "sType": 0,
+                  "tags": []
+                }
+              ]
+            },
+            "arrangedSessions": [
+              {
+                "data": {
+                  "contentId": 196977,
+                  "label": "Bhogi",
+                  "name": "Bhogi",
+                  "censor": "A",
+                  "duration": 154,
+                  "grn": [
+                    "Period",
+                    "Drama",
+                    "Action"
+                  ],
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                  "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                  "releaseDate": "2026-11-27",
+                  "totalSessionCount": 1,
+                  "scrnFmt": [
+                    "2D"
+                  ],
+                  "rnr": {
+                    "hasUReview": 0,
+                    "rating": []
+                  },
+                  "languageFormatGroups": [
+                    {
+                      "lang": "Telugu",
+                      "fmtGrpId": "sv5grplfik",
+                      "totalSessionCount": 1,
+                      "screenFormats": [
+                        {
+                          "movieCode": "OB8RKO",
+                          "scrnFmt": "2D"
+                        }
+                      ]
+                    }
+                  ],
+                  "displayDuration": "2 hr 34 min",
+                  "genre": [
+                    "Period",
+                    "Drama",
+                    "Action"
+                  ],
+                  "lang": "Telugu",
+                  "formatGroupIds": [
+                    "sv5grplfik"
+                  ],
+                  "languages": "Telugu",
+                  "bannerImageApp": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                  "isReviewAvailable": 0
+                },
+                "entityCode": 196977,
+                "cinemaId": 1101585,
+                "entityName": "Bhogi",
+                "sessions": [
+                  {
+                    "sid": "35431__1795869000__156__2324143",
+                    "pid": 2706,
+                    "cid": 1101585,
+                    "mid": "OB8RKO",
+                    "mcd": "Sv5grplFiK",
+                    "fid": "Sv5grplFiK",
+                    "showTime": "2026-11-28T12:30",
+                    "closeTime": "2026-11-28T13:00",
+                    "utcOffset": 330,
+                    "showTimeLocal": "2026-11-28T18:00:00",
+                    "showTimeISO": "2026-11-28T18:00:00+05:30",
+                    "showTimeText": "06:00 PM",
+                    "showDate": "2026-11-28",
+                    "currencySymbol": "₹",
+                    "currencyCode": "INR",
+                    "areas": [
+                      {
+                        "code": "266",
+                        "label": "BALCONY",
+                        "typeCode": "35431__1795869000__156__2324143_BALCONY",
+                        "sType": "fixed",
+                        "sAvail": 195,
+                        "sTotal": 277,
+                        "price": 175,
+                        "statusColor": "G",
+                        "seatStatus": "Available",
+                        "seatClass": "greenCol",
+                        "disableClick": false
+                      },
+                      {
+                        "code": "267",
+                        "label": "BOX",
+                        "typeCode": "35431__1795869000__156__2324143_BOX",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 20,
+                        "price": 175,
+                        "statusColor": "D",
+                        "seatStatus": "Sold Out",
+                        "seatClass": "greyCol",
+                        "disableClick": true
+                      },
+                      {
+                        "code": "268",
+                        "label": "FIRST CLASS",
+                        "typeCode": "35431__1795869000__156__2324143_FIRST CLASS",
+                        "sType": "fixed",
+                        "sAvail": 156,
+                        "sTotal": 195,
+                        "price": 150,
+                        "statusColor": "G",
+                        "seatStatus": "Available",
+                        "seatClass": "greenCol",
+                        "disableClick": false
+                      },
+                      {
+                        "code": "269",
+                        "label": "SECOND CLASS",
+                        "typeCode": "35431__1795869000__156__2324143_SECOND CLASS",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 0,
+                        "price": 50,
+                        "statusColor": "D",
+                        "seatStatus": "Sold Out",
+                        "seatClass": "greyCol",
+                        "disableClick": true
+                      }
+                    ],
+                    "total": 492,
+                    "avail": 351,
+                    "audi": "BUJANGA THEATRE",
+                    "scrnFmt": "2D",
+                    "lang": "Telugu",
+                    "statusColor": "G",
+                    "sType": 0,
+                    "tags": [],
+                    "entityDataCode": "sv5grplfik",
+                    "languageLabel": "Telugu",
+                    "contentId": 196977,
+                    "seatStatus": "Available",
+                    "seatClass": "greenCol",
+                    "disableClick": false,
+                    "encSessionId": "1101585-35431__1795869000__156__2324143-ob8rko-sv5grplfik"
+                  }
+                ],
+                "entityUrl": "/bhogi-movie-tickets-in--MV196977"
+              },
+              {
+                "data": {
+                  "contentId": 203295,
+                  "label": "Aakasamlo Oka Tara",
+                  "name": "Aakasamlo Oka Tara",
+                  "censor": "UA13+",
+                  "duration": 159,
+                  "grn": [
+                    "Drama",
+                    "Romance"
+                  ],
+                  "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                  "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                  "releaseDate": "2026-11-20",
+                  "totalSessionCount": 1,
+                  "scrnFmt": [
+                    "2D"
+                  ],
+                  "rnr": {
+                    "hasUReview": 0,
+                    "rating": []
+                  },
+                  "languageFormatGroups": [
+                    {
+                      "lang": "Telugu",
+                      "fmtGrpId": "wytk0xg7f7s",
+                      "totalSessionCount": 1,
+                      "screenFormats": [
+                        {
+                          "movieCode": "OBD9E8",
+                          "scrnFmt": "2D"
+                        }
+                      ]
+                    }
+                  ],
+                  "displayDuration": "2 hr 39 min",
+                  "genre": [
+                    "Drama",
+                    "Romance"
+                  ],
+                  "lang": "Telugu",
+                  "formatGroupIds": [
+                    "wytk0xg7f7s"
+                  ],
+                  "languages": "Telugu",
+                  "bannerImageApp": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                  "isReviewAvailable": 0
+                },
+                "entityCode": 203295,
+                "cinemaId": 1101585,
+                "entityName": "Aakasamlo Oka Tara",
+                "sessions": [
+                  {
+                    "sid": "35464__1795879800__156__2344041",
+                    "pid": 2706,
+                    "cid": 1101585,
+                    "mid": "OBD9E8",
+                    "mcd": "wytk0xg7f7s",
+                    "fid": "wytk0xg7f7s",
+                    "showTime": "2026-11-28T15:30",
+                    "closeTime": "2026-11-28T16:00",
+                    "utcOffset": 330,
+                    "showTimeLocal": "2026-11-28T21:00:00",
+                    "showTimeISO": "2026-11-28T21:00:00+05:30",
+                    "showTimeText": "09:00 PM",
+                    "showDate": "2026-11-28",
+                    "currencySymbol": "₹",
+                    "currencyCode": "INR",
+                    "areas": [
+                      {
+                        "code": "266",
+                        "label": "BALCONY",
+                        "typeCode": "35464__1795879800__156__2344041_BALCONY",
+                        "sType": "fixed",
+                        "sAvail": 191,
+                        "sTotal": 277,
+                        "price": 150,
+                        "statusColor": "G",
+                        "seatStatus": "Available",
+                        "seatClass": "greenCol",
+                        "disableClick": false
+                      },
+                      {
+                        "code": "267",
+                        "label": "BOX",
+                        "typeCode": "35464__1795879800__156__2344041_BOX",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 20,
+                        "price": 150,
+                        "statusColor": "D",
+                        "seatStatus": "Sold Out",
+                        "seatClass": "greyCol",
+                        "disableClick": true
+                      },
+                      {
+                        "code": "268",
+                        "label": "FIRST CLASS",
+                        "typeCode": "35464__1795879800__156__2344041_FIRST CLASS",
+                        "sType": "fixed",
+                        "sAvail": 156,
+                        "sTotal": 195,
+                        "price": 100,
+                        "statusColor": "G",
+                        "seatStatus": "Available",
+                        "seatClass": "greenCol",
+                        "disableClick": false
+                      },
+                      {
+                        "code": "269",
+                        "label": "SECOND CLASS",
+                        "typeCode": "35464__1795879800__156__2344041_SECOND CLASS",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 0,
+                        "price": 50,
+                        "statusColor": "D",
+                        "seatStatus": "Sold Out",
+                        "seatClass": "greyCol",
+                        "disableClick": true
+                      }
+                    ],
+                    "total": 492,
+                    "avail": 347,
+                    "audi": "BUJANGA THEATRE",
+                    "scrnFmt": "2D",
+                    "lang": "Telugu",
+                    "statusColor": "G",
+                    "sType": 0,
+                    "tags": [],
+                    "entityDataCode": "wytk0xg7f7s",
+                    "languageLabel": "Telugu",
+                    "contentId": 203295,
+                    "seatStatus": "Available",
+                    "seatClass": "greenCol",
+                    "disableClick": false,
+                    "encSessionId": "1101585-35464__1795879800__156__2344041-obd9e8-wytk0xg7f7s"
+                  }
+                ],
+                "entityUrl": "/aakasamlo-oka-tara-movie-tickets-in--MV203295"
+              }
+            ]
+          }
+        }
+      },
+      "initialState": {
+        "movies": {
+          "cart": {},
+          "cartLoading": false,
+          "cartLoadingDone": false,
+          "cartError": false,
+          "currentlyRunningMovies": {},
+          "currentlyRunningMoviesLoading": true,
+          "dialogPopUp": {
+            "showDialoge": false,
+            "type": ""
+          },
+          "movieCitiesFiltered": false,
+          "movieCities": {},
+          "movieCitiesError": false,
+          "movieCitiesLoading": false,
+          "cityCinemas": {},
+          "cityCinemasLoading": null,
+          "upcomingMovies": {},
+          "upcomingMoviesError": false,
+          "cityStorefront": {
+            "banners": {
+              "data": {},
+              "isLoading": true,
+              "error": false
+            }
+          },
+          "metricInfo": {},
+          "searchedAreas": {
+            "data": {},
+            "isLoading": false,
+            "error": false
+          },
+          "popularAreas": [],
+          "genreAndLanguageList": {},
+          "movieContents": {},
+          "movieContentsError": false,
+          "movieSessions": {},
+          "movieSessionsLoading": false,
+          "movieSessionsError": false,
+          "movieSessionsErrorMap": {},
+          "moviesReviews": {},
+          "moviesReviewsError": false,
+          "moviesReviewsLoading": false,
+          "cinemaSessions": {
+            "1101585": {
+              "serverTime": 1795866937,
+              "meta": {
+                "cinema": {
+                  "id": 1101585,
+                  "pid": 2706,
+                  "name": "Bhujanga 70MM, Hyderabad",
+                  "label": "Bhujanga 70MM, Hyderabad",
+                  "address": "B 10, Pipe Line Road, Phase 1, Shapur Nagar, IDA Jeedimetla, Phase 1, Hyderabad, Telangana 500055, India",
+                  "lat": 17.512203,
+                  "lon": 78.448605,
+                  "cinemaLogoUrl": "https://cdn.district.in/movies-assets/images/cinema/Theatre%403x-a4b1cf60-676c-11ef-8bfd-85c2f3bcaac6.png",
+                  "carouselAttachments": [],
+                  "mTkt": 0,
+                  "sTop": 0,
+                  "isMerchantCancellable": 0,
+                  "isModifiable": 0,
+                  "userPref": 0,
+                  "amenitiesOrder": [],
+                  "amenities": {},
+                  "cinemaDegraded": false,
+                  "cinemaDisabled": false,
+                  "timeZone": "Asia/Kolkata",
+                  "currencySymbol": "₹",
+                  "currencyCode": "INR"
+                },
+                "amenities": [],
+                "movies": [
+                  {
+                    "id": "OB8RKO",
+                    "frmtId": "sv5grplfik",
+                    "label": "Bhogi",
+                    "name": "Bhogi",
+                    "lang": "Telugu",
+                    "scrnFmt": "2D",
+                    "trailer": "https://youtu.be/dWOYaZ2gb9I",
+                    "censor": "A",
+                    "duration": 154,
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                    "contentId": 196977
+                  },
+                  {
+                    "id": "OBD9E8",
+                    "frmtId": "wytk0xg7f7s",
+                    "label": "Aakasamlo Oka Tara",
+                    "name": "Aakasamlo Oka Tara",
+                    "lang": "Telugu",
+                    "scrnFmt": "2D",
+                    "trailer": "https://youtu.be/hXPXHfgHvzU",
+                    "censor": "UA13+",
+                    "duration": 159,
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                    "contentId": 203295
+                  }
+                ],
+                "groupedMovies": [
+                  {
+                    "contentId": 196977,
+                    "label": "Bhogi",
+                    "name": "Bhogi",
+                    "censor": "A",
+                    "duration": 154,
+                    "grn": [
+                      "Period",
+                      "Drama",
+                      "Action"
+                    ],
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                    "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                    "releaseDate": "2026-11-27",
+                    "totalSessionCount": 1,
+                    "scrnFmt": [
+                      "2D"
+                    ],
+                    "rnr": {
+                      "hasUReview": 0,
+                      "rating": []
+                    },
+                    "languageFormatGroups": [
+                      {
+                        "lang": "Telugu",
+                        "fmtGrpId": "sv5grplfik",
+                        "totalSessionCount": 1,
+                        "screenFormats": [
+                          {
+                            "movieCode": "OB8RKO",
+                            "scrnFmt": "2D"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "contentId": 203295,
+                    "label": "Aakasamlo Oka Tara",
+                    "name": "Aakasamlo Oka Tara",
+                    "censor": "UA13+",
+                    "duration": 159,
+                    "grn": [
+                      "Drama",
+                      "Romance"
+                    ],
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                    "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                    "releaseDate": "2026-11-20",
+                    "totalSessionCount": 1,
+                    "scrnFmt": [
+                      "2D"
+                    ],
+                    "rnr": {
+                      "hasUReview": 0,
+                      "rating": []
+                    },
+                    "languageFormatGroups": [
+                      {
+                        "lang": "Telugu",
+                        "fmtGrpId": "wytk0xg7f7s",
+                        "totalSessionCount": 1,
+                        "screenFormats": [
+                          {
+                            "movieCode": "OBD9E8",
+                            "scrnFmt": "2D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "filterData": {
+                  "minPrice": 50,
+                  "maxPrice": 175,
+                  "premium": false,
+                  "mLangs": [
+                    "Telugu"
+                  ],
+                  "scnFrmts": [
+                    "2D"
+                  ]
+                },
+                "quickFilterData": {
+                  "mLangs": [],
+                  "scnFrmts": [
+                    "2D"
+                  ],
+                  "premium": false,
+                  "hasNewRelease": false,
+                  "showTimeBuckets": [
+                    {
+                      "sTime": "18:00",
+                      "eTime": "23:59",
+                      "desc": "6 PM To 12 AM",
+                      "dText": "After 6 PM",
+                      "desc1": "Till 12 AM",
+                      "isEnabled": true
+                    }
+                  ]
+                },
+                "filterBuckets": {
+                  "timeBuckets": [],
+                  "priceBuckets": [
+                    {
+                      "min": "100",
+                      "max": "200",
+                      "desc": "₹ 100 - ₹ 200"
+                    }
+                  ],
+                  "showTimeBuckets": [
+                    {
+                      "sTime": "00:00",
+                      "eTime": "08:00",
+                      "desc": "12 AM To 8 AM",
+                      "dText": "Early Morning",
+                      "desc1": "Till 8 AM",
+                      "isEnabled": true
+                    },
+                    {
+                      "sTime": "08:00",
+                      "eTime": "12:00",
+                      "desc": "8 AM To 12 PM",
+                      "dText": "Morning",
+                      "desc1": "Till 12 PM",
+                      "isEnabled": true
+                    },
+                    {
+                      "sTime": "12:00",
+                      "eTime": "16:00",
+                      "desc": "12 PM To 4 PM",
+                      "dText": "Afternoon",
+                      "desc1": "Till 4 PM",
+                      "isEnabled": true
+                    },
+                    {
+                      "sTime": "16:00",
+                      "eTime": "19:00",
+                      "desc": "4 PM To 7 PM",
+                      "dText": "Evening",
+                      "desc1": "Till 7 PM",
+                      "isEnabled": true
+                    },
+                    {
+                      "sTime": "19:00",
+                      "eTime": "23:59",
+                      "desc": "7 PM To 12 AM",
+                      "dText": "Night",
+                      "desc1": "Till 12 AM",
+                      "isEnabled": true
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "sessionDates": [
+                  "2026-11-28",
+                  "2026-11-29",
+                  "2026-11-30",
+                  "2026-12-01",
+                  "2026-12-02",
+                  "2026-12-03"
+                ]
+              },
+              "pageData": {
+                "sessions": [
+                  {
+                    "sid": "35431__1795869000__156__2324143",
+                    "pid": 2706,
+                    "cid": 1101585,
+                    "mid": "OB8RKO",
+                    "mcd": "Sv5grplFiK",
+                    "fid": "Sv5grplFiK",
+                    "showTime": "2026-11-28T12:30",
+                    "closeTime": "2026-11-28T13:00",
+                    "utcOffset": 330,
+                    "showTimeLocal": "2026-11-28T18:00:00",
+                    "showTimeISO": "2026-11-28T18:00:00+05:30",
+                    "showTimeText": "06:00 PM",
+                    "showDate": "2026-11-28",
+                    "currencySymbol": "₹",
+                    "currencyCode": "INR",
+                    "areas": [
+                      {
+                        "code": "266",
+                        "label": "BALCONY",
+                        "typeCode": "35431__1795869000__156__2324143_BALCONY",
+                        "sType": "fixed",
+                        "sAvail": 195,
+                        "sTotal": 277,
+                        "price": 175,
+                        "statusColor": "G"
+                      },
+                      {
+                        "code": "267",
+                        "label": "BOX",
+                        "typeCode": "35431__1795869000__156__2324143_BOX",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 20,
+                        "price": 175,
+                        "statusColor": "D"
+                      },
+                      {
+                        "code": "268",
+                        "label": "FIRST CLASS",
+                        "typeCode": "35431__1795869000__156__2324143_FIRST CLASS",
+                        "sType": "fixed",
+                        "sAvail": 156,
+                        "sTotal": 195,
+                        "price": 150,
+                        "statusColor": "G"
+                      },
+                      {
+                        "code": "269",
+                        "label": "SECOND CLASS",
+                        "typeCode": "35431__1795869000__156__2324143_SECOND CLASS",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 0,
+                        "price": 50,
+                        "statusColor": "D"
+                      }
+                    ],
+                    "total": 492,
+                    "avail": 351,
+                    "audi": "BUJANGA THEATRE",
+                    "scrnFmt": "2D",
+                    "lang": "Telugu",
+                    "statusColor": "G",
+                    "sType": 0,
+                    "tags": []
+                  },
+                  {
+                    "sid": "35464__1795879800__156__2344041",
+                    "pid": 2706,
+                    "cid": 1101585,
+                    "mid": "OBD9E8",
+                    "mcd": "wytk0xg7f7s",
+                    "fid": "wytk0xg7f7s",
+                    "showTime": "2026-11-28T15:30",
+                    "closeTime": "2026-11-28T16:00",
+                    "utcOffset": 330,
+                    "showTimeLocal": "2026-11-28T21:00:00",
+                    "showTimeISO": "2026-11-28T21:00:00+05:30",
+                    "showTimeText": "09:00 PM",
+                    "showDate": "2026-11-28",
+                    "currencySymbol": "₹",
+                    "currencyCode": "INR",
+                    "areas": [
+                      {
+                        "code": "266",
+                        "label": "BALCONY",
+                        "typeCode": "35464__1795879800__156__2344041_BALCONY",
+                        "sType": "fixed",
+                        "sAvail": 191,
+                        "sTotal": 277,
+                        "price": 150,
+                        "statusColor": "G"
+                      },
+                      {
+                        "code": "267",
+                        "label": "BOX",
+                        "typeCode": "35464__1795879800__156__2344041_BOX",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 20,
+                        "price": 150,
+                        "statusColor": "D"
+                      },
+                      {
+                        "code": "268",
+                        "label": "FIRST CLASS",
+                        "typeCode": "35464__1795879800__156__2344041_FIRST CLASS",
+                        "sType": "fixed",
+                        "sAvail": 156,
+                        "sTotal": 195,
+                        "price": 100,
+                        "statusColor": "G"
+                      },
+                      {
+                        "code": "269",
+                        "label": "SECOND CLASS",
+                        "typeCode": "35464__1795879800__156__2344041_SECOND CLASS",
+                        "sType": "fixed",
+                        "sAvail": 0,
+                        "sTotal": 0,
+                        "price": 50,
+                        "statusColor": "D"
+                      }
+                    ],
+                    "total": 492,
+                    "avail": 347,
+                    "audi": "BUJANGA THEATRE",
+                    "scrnFmt": "2D",
+                    "lang": "Telugu",
+                    "statusColor": "G",
+                    "sType": 0,
+                    "tags": []
+                  }
+                ]
+              },
+              "arrangedSessions": [
+                {
+                  "data": {
+                    "contentId": 196977,
+                    "label": "Bhogi",
+                    "name": "Bhogi",
+                    "censor": "A",
+                    "duration": 154,
+                    "grn": [
+                      "Period",
+                      "Drama",
+                      "Action"
+                    ],
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+                    "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                    "releaseDate": "2026-11-27",
+                    "totalSessionCount": 1,
+                    "scrnFmt": [
+                      "2D"
+                    ],
+                    "rnr": {
+                      "hasUReview": 0,
+                      "rating": []
+                    },
+                    "languageFormatGroups": [
+                      {
+                        "lang": "Telugu",
+                        "fmtGrpId": "sv5grplfik",
+                        "totalSessionCount": 1,
+                        "screenFormats": [
+                          {
+                            "movieCode": "OB8RKO",
+                            "scrnFmt": "2D"
+                          }
+                        ]
+                      }
+                    ],
+                    "displayDuration": "2 hr 34 min",
+                    "genre": [
+                      "Period",
+                      "Drama",
+                      "Action"
+                    ],
+                    "lang": "Telugu",
+                    "formatGroupIds": [
+                      "sv5grplfik"
+                    ],
+                    "languages": "Telugu",
+                    "bannerImageApp": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg",
+                    "isReviewAvailable": 0
+                  },
+                  "entityCode": 196977,
+                  "cinemaId": 1101585,
+                  "entityName": "Bhogi",
+                  "sessions": [
+                    {
+                      "sid": "35431__1795869000__156__2324143",
+                      "pid": 2706,
+                      "cid": 1101585,
+                      "mid": "OB8RKO",
+                      "mcd": "Sv5grplFiK",
+                      "fid": "Sv5grplFiK",
+                      "showTime": "2026-11-28T12:30",
+                      "closeTime": "2026-11-28T13:00",
+                      "utcOffset": 330,
+                      "showTimeLocal": "2026-11-28T18:00:00",
+                      "showTimeISO": "2026-11-28T18:00:00+05:30",
+                      "showTimeText": "06:00 PM",
+                      "showDate": "2026-11-28",
+                      "currencySymbol": "₹",
+                      "currencyCode": "INR",
+                      "areas": [
+                        {
+                          "code": "266",
+                          "label": "BALCONY",
+                          "typeCode": "35431__1795869000__156__2324143_BALCONY",
+                          "sType": "fixed",
+                          "sAvail": 195,
+                          "sTotal": 277,
+                          "price": 175,
+                          "statusColor": "G",
+                          "seatStatus": "Available",
+                          "seatClass": "greenCol",
+                          "disableClick": false
+                        },
+                        {
+                          "code": "267",
+                          "label": "BOX",
+                          "typeCode": "35431__1795869000__156__2324143_BOX",
+                          "sType": "fixed",
+                          "sAvail": 0,
+                          "sTotal": 20,
+                          "price": 175,
+                          "statusColor": "D",
+                          "seatStatus": "Sold Out",
+                          "seatClass": "greyCol",
+                          "disableClick": true
+                        },
+                        {
+                          "code": "268",
+                          "label": "FIRST CLASS",
+                          "typeCode": "35431__1795869000__156__2324143_FIRST CLASS",
+                          "sType": "fixed",
+                          "sAvail": 156,
+                          "sTotal": 195,
+                          "price": 150,
+                          "statusColor": "G",
+                          "seatStatus": "Available",
+                          "seatClass": "greenCol",
+                          "disableClick": false
+                        },
+                        {
+                          "code": "269",
+                          "label": "SECOND CLASS",
+                          "typeCode": "35431__1795869000__156__2324143_SECOND CLASS",
+                          "sType": "fixed",
+                          "sAvail": 0,
+                          "sTotal": 0,
+                          "price": 50,
+                          "statusColor": "D",
+                          "seatStatus": "Sold Out",
+                          "seatClass": "greyCol",
+                          "disableClick": true
+                        }
+                      ],
+                      "total": 492,
+                      "avail": 351,
+                      "audi": "BUJANGA THEATRE",
+                      "scrnFmt": "2D",
+                      "lang": "Telugu",
+                      "statusColor": "G",
+                      "sType": 0,
+                      "tags": [],
+                      "entityDataCode": "sv5grplfik",
+                      "languageLabel": "Telugu",
+                      "contentId": 196977,
+                      "seatStatus": "Available",
+                      "seatClass": "greenCol",
+                      "disableClick": false,
+                      "encSessionId": "1101585-35431__1795869000__156__2324143-ob8rko-sv5grplfik"
+                    }
+                  ],
+                  "entityUrl": "/bhogi-movie-tickets-in--MV196977"
+                },
+                {
+                  "data": {
+                    "contentId": 203295,
+                    "label": "Aakasamlo Oka Tara",
+                    "name": "Aakasamlo Oka Tara",
+                    "censor": "UA13+",
+                    "duration": 159,
+                    "grn": [
+                      "Drama",
+                      "Romance"
+                    ],
+                    "appImgPath": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+                    "appCvrPath": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                    "releaseDate": "2026-11-20",
+                    "totalSessionCount": 1,
+                    "scrnFmt": [
+                      "2D"
+                    ],
+                    "rnr": {
+                      "hasUReview": 0,
+                      "rating": []
+                    },
+                    "languageFormatGroups": [
+                      {
+                        "lang": "Telugu",
+                        "fmtGrpId": "wytk0xg7f7s",
+                        "totalSessionCount": 1,
+                        "screenFormats": [
+                          {
+                            "movieCode": "OBD9E8",
+                            "scrnFmt": "2D"
+                          }
+                        ]
+                      }
+                    ],
+                    "displayDuration": "2 hr 39 min",
+                    "genre": [
+                      "Drama",
+                      "Romance"
+                    ],
+                    "lang": "Telugu",
+                    "formatGroupIds": [
+                      "wytk0xg7f7s"
+                    ],
+                    "languages": "Telugu",
+                    "bannerImageApp": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+                    "isReviewAvailable": 0
+                  },
+                  "entityCode": 203295,
+                  "cinemaId": 1101585,
+                  "entityName": "Aakasamlo Oka Tara",
+                  "sessions": [
+                    {
+                      "sid": "35464__1795879800__156__2344041",
+                      "pid": 2706,
+                      "cid": 1101585,
+                      "mid": "OBD9E8",
+                      "mcd": "wytk0xg7f7s",
+                      "fid": "wytk0xg7f7s",
+                      "showTime": "2026-11-28T15:30",
+                      "closeTime": "2026-11-28T16:00",
+                      "utcOffset": 330,
+                      "showTimeLocal": "2026-11-28T21:00:00",
+                      "showTimeISO": "2026-11-28T21:00:00+05:30",
+                      "showTimeText": "09:00 PM",
+                      "showDate": "2026-11-28",
+                      "currencySymbol": "₹",
+                      "currencyCode": "INR",
+                      "areas": [
+                        {
+                          "code": "266",
+                          "label": "BALCONY",
+                          "typeCode": "35464__1795879800__156__2344041_BALCONY",
+                          "sType": "fixed",
+                          "sAvail": 191,
+                          "sTotal": 277,
+                          "price": 150,
+                          "statusColor": "G",
+                          "seatStatus": "Available",
+                          "seatClass": "greenCol",
+                          "disableClick": false
+                        },
+                        {
+                          "code": "267",
+                          "label": "BOX",
+                          "typeCode": "35464__1795879800__156__2344041_BOX",
+                          "sType": "fixed",
+                          "sAvail": 0,
+                          "sTotal": 20,
+                          "price": 150,
+                          "statusColor": "D",
+                          "seatStatus": "Sold Out",
+                          "seatClass": "greyCol",
+                          "disableClick": true
+                        },
+                        {
+                          "code": "268",
+                          "label": "FIRST CLASS",
+                          "typeCode": "35464__1795879800__156__2344041_FIRST CLASS",
+                          "sType": "fixed",
+                          "sAvail": 156,
+                          "sTotal": 195,
+                          "price": 100,
+                          "statusColor": "G",
+                          "seatStatus": "Available",
+                          "seatClass": "greenCol",
+                          "disableClick": false
+                        },
+                        {
+                          "code": "269",
+                          "label": "SECOND CLASS",
+                          "typeCode": "35464__1795879800__156__2344041_SECOND CLASS",
+                          "sType": "fixed",
+                          "sAvail": 0,
+                          "sTotal": 0,
+                          "price": 50,
+                          "statusColor": "D",
+                          "seatStatus": "Sold Out",
+                          "seatClass": "greyCol",
+                          "disableClick": true
+                        }
+                      ],
+                      "total": 492,
+                      "avail": 347,
+                      "audi": "BUJANGA THEATRE",
+                      "scrnFmt": "2D",
+                      "lang": "Telugu",
+                      "statusColor": "G",
+                      "sType": 0,
+                      "tags": [],
+                      "entityDataCode": "wytk0xg7f7s",
+                      "languageLabel": "Telugu",
+                      "contentId": 203295,
+                      "seatStatus": "Available",
+                      "seatClass": "greenCol",
+                      "disableClick": false,
+                      "encSessionId": "1101585-35464__1795879800__156__2344041-obd9e8-wytk0xg7f7s"
+                    }
+                  ],
+                  "entityUrl": "/aakasamlo-oka-tara-movie-tickets-in--MV203295"
+                }
+              ]
+            }
+          },
+          "cinemaSessionsLoading": false,
+          "cinemaSessionsError": false,
+          "seatMapSessions": {},
+          "selectedSeats": {},
+          "seatMap": {},
+          "seatMapError": false,
+          "seatMapLoading": false,
+          "cinemaFavoriteData": {},
+          "gstData": {
+            "user_data": {
+              "billing_state_data": {
+                "state_code": "",
+                "state_name": ""
+              },
+              "name": "",
+              "phone_number": "",
+              "country_code": 0,
+              "country_code_icon": "",
+              "email_id": "",
+              "is_name_updated": false
+            }
+          },
+          "gstStates": [],
+          "convFee": {},
+          "addSeats": {},
+          "setSeats": {},
+          "seatRelease": {},
+          "seatReleaseLoading": false,
+          "movieOrder": {},
+          "movieOrderError": false,
+          "orderReviewUnmount": false,
+          "queryState": {
+            "fromdate": "",
+            "encsessionid": "",
+            "freeseating": "",
+            "fromsessions": "",
+            "type": "",
+            "frmtid": ""
+          },
+          "cinemaLikedMap": {},
+          "subscriptions": {},
+          "filledFromSession": false,
+          "loaderAnimData": {},
+          "seatAnimDataMap": {},
+          "langPerfCbOverride": {},
+          "fnbInventory": {},
+          "movieSessionsErrorData": {},
+          "partnerCities": {},
+          "partnerCitiesLoading": false,
+          "partnerCitiesError": false,
+          "discoveryResults": {},
+          "discoveryResultsLoading": true,
+          "discoveryResultsError": false,
+          "refetchSeatMapTrigger": false,
+          "currentlyRunningMoviesError": false,
+          "seatLayoutOffersV2": {},
+          "seatLayoutFnbItems": {},
+          "cinemaSeatLayoutContent": {
+            "data": null,
+            "cinemaId": "",
+            "loading": false,
+            "error": false
+          }
+        },
+        "mdpV2": {
+          "movieData": {},
+          "languages": {},
+          "sessions": {},
+          "loading": {
+            "movie": false,
+            "languages": false,
+            "sessions": false
+          },
+          "error": {
+            "movie": null,
+            "languages": null,
+            "sessions": null
+          },
+          "queryState": {
+            "frmtid": "",
+            "fromdate": ""
+          }
+        },
+        "user": {
+          "userInfo": {
+            "user": {}
+          },
+          "permissions": {
+            "location": 0
+          },
+          "coordinates": {},
+          "checkedCoordinates": false,
+          "flow": "",
+          "showThinBanner": false,
+          "feedsCugUsers": [],
+          "isInternalUser": false,
+          "selectedCity": {
+            "cityName": "",
+            "cityLabel": "",
+            "cityId": "",
+            "id": 0,
+            "title": "",
+            "lat": 0,
+            "long": 0,
+            "subtitle": "",
+            "pCityId": "",
+            "pCityKey": "",
+            "pCityName": "",
+            "pStateKey": "",
+            "state_key": "",
+            "pStateName": "",
+            "allSet": false
+          },
+          "appConfig": {
+            "fetch_language_v5_enabled": true
+          },
+          "showLoginModal": false,
+          "overrideCityByUrl": ""
+        },
+        "UIState": {
+          "searchPage": {
+            "searchText": "",
+            "activeTab": "Movies",
+            "cinemaCityFilter": []
+          },
+          "cinemaListingPage": {
+            "cinemaSearchText": "",
+            "cinemaCityFilter": []
+          },
+          "cinemaDetailsPage": {},
+          "landingPage": {
+            "movieLanguageFilter": "",
+            "movieFormatFilter": "",
+            "movieGenreFilter": [],
+            "sortBy": "",
+            "topSelling": ""
+          },
+          "upcomingMoviesPage": {
+            "searchText": "",
+            "filters": {
+              "langFilters": [],
+              "genreFilters": [],
+              "yearFilters": []
+            }
+          },
+          "moviesListingPage": {
+            "searchText": "",
+            "filters": {
+              "langFilters": [],
+              "genreFilters": [],
+              "yearFilters": []
+            }
+          },
+          "movieDetailsPage": {},
+          "movieDetailsPageV2": [],
+          "mdpDateChangeAlertShown": {},
+          "seatMapPromise": null,
+          "bookingApiInProgress": false,
+          "seatBookingPromise": {},
+          "releaseSeatsPromise": null,
+          "landingPageFormatFilterPop": "",
+          "headerCssLoaded": false,
+          "slickCssLoaded": false,
+          "hideUiBlockerWidgets": false,
+          "customSeatMapIcons": {},
+          "platform": "mobile",
+          "homePageWidgetsLoaded": false,
+          "locationDialogOpen": false,
+          "cityAreaDialogOpen": false,
+          "gradientImgSrc": "",
+          "safeAreaLoaded": false,
+          "stickyElementHeight": 0,
+          "historyWiseStates": {},
+          "bottomSheetCloseCbs": [],
+          "bottomSheetsIds": {},
+          "popLatestBottomSheet": 0,
+          "timerState": {
+            "showTimer": false,
+            "timerExpired": false,
+            "timerVisible": true,
+            "isSubtitleTimer": false
+          },
+          "disableReleaseSeats": false,
+          "promoGradientImgSrc": "",
+          "mdpPromoBannerSrc": {},
+          "lightMode": false,
+          "retrieveSeatLayoutFlag": false,
+          "headerStrip": {
+            "visible": false,
+            "text": ""
+          },
+          "genericSnippetBottomSheet": {
+            "open": false,
+            "snippet": null
+          },
+          "screenOnTopGuide": {
+            "capActive": false,
+            "visible": false,
+            "resolved": false,
+            "enabled": false
+          }
+        },
+        "h5": {
+          "isH5": false,
+          "platform": "paytm",
+          "initialized": false,
+          "isSamsungApp": false,
+          "cityUpdated": false,
+          "appDetailsChecked": false
+        },
+        "bridges": {}
+      }
+    },
+    "__N_SSP": true
+  },
+  "page": "/[slug]",
+  "query": {
+    "slug": "bhujanga-70mm-hyderabad-CD1101585"
+  },
+  "buildId": "zbZd9WoHq8-RYBNx0rkRf",
+  "assetPrefix": "https://cdn.district.in/movies-web",
+  "isFallback": false,
+  "isExperimentalCompile": false,
+  "gssp": true,
+  "scriptLoader": []
+}

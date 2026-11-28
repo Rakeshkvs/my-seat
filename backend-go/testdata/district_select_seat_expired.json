@@ -1,0 +1,442 @@
+{
+  "httpStatus": 412,
+  "body": {
+    "error": "The booking window for this show has closed",
+    "status": {
+      "result": "failure",
+      "message": {
+        "title": "Sorry! Booking is now closed",
+        "message": "The booking window for this show has closed",
+        "ctaText": "Okay",
+        "ctaText2": "",
+        "errorIcon": "https://cdn.district.in/movies-assets/images/cinema/Error%402x-5d91da90-75a8-11ef-b0ec-3d779516ccff.png"
+      }
+    },
+    "code": 412,
+    "mCode": "OL_BK_UNA",
+    "cinemaInfo": {
+      "id": 1041684,
+      "cinemaInfo": {
+        "name": "Asian Mukta A2 Cinemas, Konark 70MM, Dilsukhnagar, Hyderabad",
+        "address": "Gaddi Annaram, Konark Theatre Lane, Madhura Puri Colony, Near Dilsukhnagar Bus Stand, Hyderabad, Telangana 500060, India",
+        "pincode": "500060",
+        "latitude": 17.36851,
+        "longitude": 78.52504,
+        "cityId": 12,
+        "providerId": 948,
+        "city": "Hyderabad",
+        "clientId": "ticketnew",
+        "state": "telangana",
+        "cityKey": "hyderabad",
+        "label": "Asian Mukta A2 Cinemas, Konark 70MM, Dilsukhnagar, Hyderabad",
+        "chainKey": "Asian Mukta A2",
+        "theaterGroupName": null,
+        "bCode": "",
+        "mTicket": 1,
+        "offerTags": null
+      },
+      "cinemaMeta": {
+        "promos": null,
+        "isPassEnabled": 0,
+        "attachments": null,
+        "appCovrImgUrl": "",
+        "covrImgUrl": "",
+        "fnb": 0,
+        "cinemaLogoUrl": "https://cdn.district.in/movies-assets/images/cinema/Asian-Mukta-500X500%20(1)-938a7310-dad8-11ef-b372-9b499c2de48b.png",
+        "cinemaVideoUrl": null,
+        "appCoverVideoUrl": null,
+        "webCoverVideoUrl": null
+      },
+      "isUserPreferred": null,
+      "isPrevBookedCinema": null,
+      "isAPCinema": null,
+      "isGenericCinema": null,
+      "isFlashFridayEnabled": null,
+      "cinemaDegraded": null,
+      "cinemaDisabled": null,
+      "orderFactor": null,
+      "isMerchantCancellable": 0,
+      "amenities": [],
+      "distanceFromUser": null,
+      "distanceThreshold": null,
+      "sessions": [
+        {
+          "sid": "35464__1795869000__1138__2323826",
+          "pid": 948,
+          "cid": 1041684,
+          "mid": "OBD9E8",
+          "showTime": "2026-11-28T12:30",
+          "closeTime": "2026-11-28T12:30",
+          "mandatoryItems": [],
+          "areas": [
+            {
+              "code": "2141",
+              "label": "LOWER CLASS",
+              "description": null,
+              "typeCode": "35464__1795869000__1138__2323826_LOWER CLASS",
+              "sType": "fixed",
+              "sAvail": 113,
+              "seatsAvail": null,
+              "sTotal": 178,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 50,
+              "statusColor": "G"
+            },
+            {
+              "code": "2140",
+              "label": "DRESS CIRCLE",
+              "description": null,
+              "typeCode": "35464__1795869000__1138__2323826_DRESS CIRCLE",
+              "sType": "fixed",
+              "sAvail": 52,
+              "seatsAvail": null,
+              "sTotal": 75,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 100,
+              "statusColor": "G"
+            },
+            {
+              "code": "2138",
+              "label": "BALCONY",
+              "description": null,
+              "typeCode": "35464__1795869000__1138__2323826_BALCONY",
+              "sType": "fixed",
+              "sAvail": 355,
+              "seatsAvail": null,
+              "sTotal": 527,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 150,
+              "statusColor": "G"
+            },
+            {
+              "code": "2137",
+              "label": "RECLINER",
+              "description": null,
+              "typeCode": "35464__1795869000__1138__2323826_RECLINER",
+              "sType": "fixed",
+              "sAvail": 11,
+              "seatsAvail": null,
+              "sTotal": 12,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 225,
+              "statusColor": "G"
+            },
+            {
+              "code": "2139",
+              "label": "LOUNGER",
+              "description": null,
+              "typeCode": "35464__1795869000__1138__2323826_LOUNGER",
+              "sType": "fixed",
+              "sAvail": 17,
+              "seatsAvail": null,
+              "sTotal": 21,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 225,
+              "statusColor": "G"
+            }
+          ],
+          "total": 813,
+          "avail": 548,
+          "audi": "ASIAN MUKTA A2 KONARK70MM",
+          "premium": 0,
+          "premiumLabel": "BARCO FLAGSHIP LASER",
+          "tFeePkupTime": 0,
+          "sType": 0,
+          "tFee": 0,
+          "grpSeats": 0,
+          "maxTkt": 10,
+          "scrnFmt": "2D",
+          "statusColor": "G",
+          "subtitle": "",
+          "tags": [],
+          "appliedBucketKeys": "",
+          "show_time_gst": "2026-11-28T16:30:00+04:00",
+          "show_time_ist": "2026-11-28T18:00:00+05:30"
+        },
+        {
+          "sid": "35464__1795880700__1138__2323827",
+          "pid": 948,
+          "cid": 1041684,
+          "mid": "OBD9E8",
+          "showTime": "2026-11-28T15:45",
+          "closeTime": "2026-11-28T15:45",
+          "mandatoryItems": [],
+          "areas": [
+            {
+              "code": "2141",
+              "label": "LOWER CLASS",
+              "description": null,
+              "typeCode": "35464__1795880700__1138__2323827_LOWER CLASS",
+              "sType": "fixed",
+              "sAvail": 139,
+              "seatsAvail": null,
+              "sTotal": 178,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 50,
+              "statusColor": "G"
+            },
+            {
+              "code": "2140",
+              "label": "DRESS CIRCLE",
+              "description": null,
+              "typeCode": "35464__1795880700__1138__2323827_DRESS CIRCLE",
+              "sType": "fixed",
+              "sAvail": 61,
+              "seatsAvail": null,
+              "sTotal": 75,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 100,
+              "statusColor": "G"
+            },
+            {
+              "code": "2138",
+              "label": "BALCONY",
+              "description": null,
+              "typeCode": "35464__1795880700__1138__2323827_BALCONY",
+              "sType": "fixed",
+              "sAvail": 440,
+              "seatsAvail": null,
+              "sTotal": 527,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 150,
+              "statusColor": "G"
+            },
+            {
+              "code": "2137",
+              "label": "RECLINER",
+              "description": null,
+              "typeCode": "35464__1795880700__1138__2323827_RECLINER",
+              "sType": "fixed",
+              "sAvail": 0,
+              "seatsAvail": null,
+              "sTotal": 12,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 225,
+              "statusColor": "D"
+            },
+            {
+              "code": "2139",
+              "label": "LOUNGER",
+              "description": null,
+              "typeCode": "35464__1795880700__1138__2323827_LOUNGER",
+              "sType": "fixed",
+              "sAvail": 17,
+              "seatsAvail": null,
+              "sTotal": 21,
+              "seatAvailability": null,
+              "seatsTotal": null,
+              "price": 225,
+              "statusColor": "G"
+            }
+          ],
+          "total": 813,
+          "avail": 657,
+          "audi": "ASIAN MUKTA A2 KONARK70MM",
+          "premium": 0,
+          "premiumLabel": "BARCO FLAGSHIP LASER",
+          "tFeePkupTime": 0,
+          "sType": 0,
+          "tFee": 0,
+          "grpSeats": 0,
+          "maxTkt": 10,
+          "scrnFmt": "2D",
+          "statusColor": "G",
+          "subtitle": "",
+          "tags": [],
+          "appliedBucketKeys": "",
+          "show_time_gst": "2026-11-28T19:45:00+04:00",
+          "show_time_ist": "2026-11-28T21:15:00+05:30"
+        }
+      ],
+      "extraSessions": null,
+      "noSessions": null,
+      "availableShowDate": null,
+      "msg": null,
+      "preSeatSelectBottomSheet": null,
+      "isModifiable": 1
+    },
+    "movieInfo": {
+      "content_id": 203295,
+      "name": "Aakasamlo Oka Tara",
+      "description": "Kalpana’s dream of becoming an astronaut seems impossible in a village that questions her ambitions. After marriage, Krishna learns what she longs for and quietly puts his own plans aside to help her pursue it.\n\n\nAccessibility through Audio Description (AD) & Closed Captions (CC) is available for this movie on the 'CineDubs' app.",
+      "release_date": "2026-11-20",
+      "re_release_date": "",
+      "upcoming_movie_text": "",
+      "duration": 159,
+      "censor": "UA13+",
+      "primary_language": "Telugu",
+      "languages": [
+        "Telugu"
+      ],
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "poster": "https://b.zmtcdn.com/data/edition_assets/17955941220334770.jpg",
+      "trailer": null,
+      "teaser": null,
+      "heroTrailer": null,
+      "heroYtId": null,
+      "heroTrailerLanguage": null,
+      "promotional_banners": null,
+      "promotional_banners_light": null,
+      "cast_info": [
+        {
+          "cast_name": "Dulquer Salmaan",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/dulquer%20salmaan-61b09a80-8032-11f1-aae5-f5bcb2c632f2.jpg",
+          "cast_role": null,
+          "cast_id": 203296,
+          "cast_bio": "Son of superstar Mammootty, Dulquer Salmaan is a well-known name in the Malayalam film industry. He made his acting debut in 2012 with the movie Second Show & won the Filmfare award for the same. He is best known for his performances in movies like Charlie, Solo, Kali, OK Kanmani, Mahanati, Njaan, Manglish and Pattam Pole. His debut Bollywood movie is Karwaan."
+        },
+        {
+          "cast_name": "Satvika Veeravalli",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/satvi-6d060230-f504-11f0-ad25-737fadf15bb1.jpg",
+          "cast_role": null,
+          "cast_id": 213646,
+          "cast_bio": ""
+        },
+        {
+          "cast_name": "Shruti Hassan",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/Shrutihasan-bb38c4c0-7df6-11ed-bf27-a3e7fc56533c.jpg",
+          "cast_role": null,
+          "cast_id": 234927,
+          "cast_bio": "Shruti Haasan is an Indian actress and playback singer who works predominantly in Telugu, Tamil and Hindi language films. Born in the Haasan family, she is the daughter of actors Kamal Haasan and Sarika Thakur"
+        },
+        {
+          "cast_name": "Gautam Vasudev Menon",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/gauth-eeeb6d10-5077-11ed-accc-bda99c20e847.jpg",
+          "cast_role": null,
+          "cast_id": 240087,
+          "cast_bio": ""
+        },
+        {
+          "cast_name": "Murli Sharma",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/murli-sharma-1530-24-03-2017-18-02-07-34c7e1ec-8744-4c26-b3ed-4bdc80c7d500.jpg",
+          "cast_role": null,
+          "cast_id": 240086,
+          "cast_bio": "Murli Sharma is a popular face of Hindi, Marathi, Tamil and Malayalam cinema. He made his debut as a child artist in 1982 with the action drama Shakti. Murli rose to fame with the show Paltan where he played the lead role of Col. R.S. Sajwan. He has also featured in shows like Guns and Roses, Siddanth,Laagi Tujhse Lagan, Mahayagya, Viraasat, Zindhagi Teri Meri Kahani, Rishtey and Humne Lee Hain Shapath. Some of his famous movies include Main Hoon Na Khan (2004) Dilwale (2015) 13B: Fear Has a New Address (2009), Dabangg (2010) and Jaane Tu... Ya Jaane Na (2008)."
+        },
+        {
+          "cast_name": "Ruhani Sharma",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/Ruhani%20Sharma-ccebe740-e96e-11ed-82e8-cf24b6293ec4.jpg",
+          "cast_role": null,
+          "cast_id": 240088,
+          "cast_bio": "Ruhani Sharma is an Indian actress and model who primarily works in Telugu films. She made her acting debut in with the Tamil film Kadaisi Bench Karthi and received praise for her lead role in Chi La Sow, marking her Telugu debut. Sharma then appeared in films like HIT: The First Case and Nootokka Jillala Andagadu"
+        },
+        {
+          "cast_name": "Rajkumar Kasireddy",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/cast-image-200x200%20-%202026-11-18T180218.945-2b3d18c0-e34c-11f1-9482-bd4e58d5cc3e.png",
+          "cast_role": null,
+          "cast_id": 240093,
+          "cast_bio": null
+        },
+        {
+          "cast_name": "Pavan Sadineni",
+          "cast_image": "https://cdn.district.in/movies-assets/images/cinema/Pavan%20Sadineni%20-e4777400-8a70-11f1-b289-6b00bba9f9ea.jpg",
+          "cast_role": "Director",
+          "cast_id": 229050,
+          "cast_bio": null
+        }
+      ],
+      "reasons_to_watch": [
+        {
+          "light_image_url": "https://b.zmtcdn.com/data/edition_assets/178974095495728.png",
+          "dark_image_url": "https://b.zmtcdn.com/data/edition_assets/178974097429238.png",
+          "title": "A National Award winning hand",
+          "description": "Gunnam Gangaraju, whose Aithe won a National Film Award, has written the screenplay"
+        },
+        {
+          "light_image_url": "https://b.zmtcdn.com/data/edition_assets/178974095495728.png",
+          "dark_image_url": "https://b.zmtcdn.com/data/edition_assets/178974097429238.png",
+          "title": "A crew full of National Awards",
+          "description": "National Award winners GV Prakash and KL Praveen did the music & editing for this"
+        },
+        {
+          "light_image_url": "https://b.zmtcdn.com/data/edition_assets/178974095495829.png",
+          "dark_image_url": "https://b.zmtcdn.com/data/edition_assets/178974097429243.png",
+          "title": "A pairing Telugu cinema has not seen",
+          "description": "Dulquer Salmaan and Shruti Haasan share the screen for the very first time in AOT"
+        },
+        {
+          "light_image_url": "https://b.zmtcdn.com/data/edition_assets/178974095495727.png",
+          "dark_image_url": "https://b.zmtcdn.com/data/edition_assets/178974097429244.png",
+          "title": "Allu Arjun did the honours",
+          "description": "The Icon launched the AOT trailer as chief guest at the Hyderabad pre-release event"
+        }
+      ],
+      "posters": [
+        "https://cdn.district.in/movies-assets/images/cinema/aot-5-f5095d30-e40f-11f1-ac09-3b8ae1beeab2.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/alot-5_Gallery-f50a4790-e40f-11f1-bbcb-9b5ea0b72780.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/aot-1-f50d7be0-e40f-11f1-bbcb-9b5ea0b72780.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/aot-4-f5329010-e40f-11f1-bef6-c5d5001cdd8b.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/alot-4_Gallery-f53c7b20-e40f-11f1-aa38-896ebc50bd4c.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/allot-3_Gallery-f52f0da0-e40f-11f1-aa38-896ebc50bd4c.jpg",
+        "https://cdn.district.in/movies-assets/images/cinema/AakasmlookaTara-e94b4870-1e2e-11f1-89a4-1dbb292c5cd4.jpeg",
+        "https://cdn.district.in/movies-assets/images/cinema/Aakasamlo-Oka-Tara2-e83f0890-1e2e-11f1-aa98-e7904c0d62fd.jpg"
+      ],
+      "videos": [
+        {
+          "videoId": 203298,
+          "videoType": "Teaser",
+          "language": "Telugu",
+          "videoUrl": "https://youtu.be/h3ElWvu31dc",
+          "videoDuration": "1:51",
+          "imageUrl": "https://cdn.district.in/movies-assets/images/cinema/aot-hori-58f89200-e4a8-11f1-a839-471adcb636b4.jpg",
+          "videoRanking": 0,
+          "description": "Aakasamlo Oka Tara - Teaser | Dulquer Salmaan | Satvika | Shruti Haasan |GV Prakash | Pavan Sadineni",
+          "videoYtId": "h3ElWvu31dc",
+          "videoStart": null,
+          "videoEnd": null,
+          "createdAt": null
+        },
+        {
+          "videoId": 236866,
+          "videoType": "Spotlight",
+          "language": "Telugu",
+          "videoUrl": "https://cdn.district.in/movies-assets/videos/Aakasamlo%20Oka%20Tara-e5182400-e258-11f1-ad49-eb76ced04194.mp4",
+          "videoDuration": null,
+          "imageUrl": null,
+          "videoRanking": 6,
+          "description": "Snippet - Telugu",
+          "videoYtId": "dummy",
+          "videoStart": null,
+          "videoEnd": null,
+          "createdAt": null
+        },
+        {
+          "videoId": 239613,
+          "videoType": "Trailer",
+          "language": "Telugu",
+          "videoUrl": "https://youtu.be/hXPXHfgHvzU",
+          "videoDuration": "2:27",
+          "imageUrl": "https://cdn.district.in/movies-assets/images/cinema/aot-hori-512628d0-e4a8-11f1-913f-53395ade8aca.jpg",
+          "videoRanking": 7,
+          "description": "Aakasamlo Oka Tara Trailer | Dulquer Salmaan | Satvika | Shruti Haasan | GV Prakash | Pavan Sadineni",
+          "videoYtId": "hXPXHfgHvzU",
+          "videoStart": null,
+          "videoEnd": null,
+          "createdAt": null
+        }
+      ],
+      "reviews": [],
+      "ratings": [],
+      "horizontal_poster": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg",
+      "qsr_banner": null,
+      "banners": null,
+      "lottie": null,
+      "seat_animation": null,
+      "movie_banner": null,
+      "content_type": null,
+      "duration_as_string": "2h 39m"
+    }
+  }
+}
