@@ -138,5 +138,13 @@ class BackendApiClientTest {
             "https://in.bookmyshow.com/movies/hyderabad/ene-repeat/ET00506990",
             BmsWebViewRelay.extractIntentFallbackUrl(intentUrl)
         )
+
+        val synopsisSnippet = """
+            "meta":{"title":"Avengers: Doomsday","subtitle":"Select language and format","options":[{"language":"English","formats":[{"dimension":"MS - Infinity Vision","eventCode":"ET00526287","refEventCode":"ET00526287"},{"dimension":"MS-Infinity Vsn 3d","eventCode":"ET00526306","refEventCode":"ET00526306"}]},{"language":"Tamil","formats":[{"dimension":"MS-Infinity Vsn 3d","eventCode":"ET00526312","refEventCode":"ET00526312"}]}]},"analytics":{"screen_name":"movie_synopsis","event_name":"synopsis_book_clicked"}
+        """.trimIndent()
+        assertEquals(
+            listOf("ET00526287", "ET00526306", "ET00526312"),
+            BmsWebViewRelay.extractBookTicketsEventCodes(synopsisSnippet)
+        )
     }
 }

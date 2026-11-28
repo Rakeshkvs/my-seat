@@ -72,6 +72,13 @@ class BmsWebViewRelay(
         venueCode: String
     ): String = fetchJson(buildSeatLayoutPrimaryUrl(eventCode, dateCode, regionCode, venueCode))
 
+    suspend fun fetchMovieFormatEventCodes(movieUrl: String): List<String> {
+        val trimmed = movieUrl.trim()
+        if (!isBmsWebHost(trimmed)) return emptyList()
+        val html = fetchJson(trimmed, accept = "text/html,*/*")
+        return extractBookTicketsEventCodes(html)
+    }
+
     suspend fun resolveRedirectUrl(shortUrl: String): String {
         val trimmed = shortUrl.trim()
         if (trimmed.isEmpty()) throw IllegalArgumentException("shortUrl must not be blank")
@@ -122,7 +129,10 @@ class BmsWebViewRelay(
         }
     }
 
-    private suspend fun fetchJson(url: String): String = mutex.withLock {
+    private suspend fun fetchJson(
+        url: String,
+        accept: String = "application/json"
+    ): String = mutex.withLock {
         ensureWarmedLocked()
 
         val requestId = UUID.randomUUID().toString()
@@ -134,6 +144,7 @@ class BmsWebViewRelay(
               var rid = ${JSONObject.quote(requestId)};
               var targetUrl = ${JSONObject.quote(url)};
               var bmsId = ${JSONObject.quote(bmsId)};
+              var acceptHeader = ${JSONObject.quote(accept)};
               fetch(targetUrl, {
                 method: 'GET',
                 credentials: 'include',
@@ -141,7 +152,7 @@ class BmsWebViewRelay(
                   'x-app-code': 'MOBAND2',
                   'x-bms-id': bmsId,
                   'x-platform': 'WEB',
-                  'Accept': 'application/json'
+                  'Accept': acceptHeader
                 }
               }).then(function(resp) {
                 return resp.text().then(function(text) {
@@ -285,6 +296,34 @@ class BmsWebViewRelay(
         private const val TIMEOUT_MS = 20_000L
 
         private val INTENT_FALLBACK_REGEX = Regex("""(?:^|;)S\.browser_fallback_url=([^;]+)""")
+        private val BOOK_TICKETS_OPTIONS_REGEX = Regex(""""options"\s*:\s*\[(.*?)\]\s*\}\s*,\s*"analytics"\s*:\s*\{\s*"screen_name"\s*:\s*"movie_synopsis"""")
+        private val EVENT_CODE_FIELD_REGEX = Regex(""""eventCode"\s*:\s*"(ET\d+)"""")
+        private val BUYTICKETS_EVENT_REGEX = Regex("""/buytickets/(ET\d+)""", RegexOption.IGNORE_CASE)
+
+        internal fun extractBookTicketsEventCodes(html: String): List<String> {
+            val codes = linkedSetOf<String>()
+            val optionsMatch = BOOK_TICKETS_OPTIONS_REGEX.find(html)
+            if (optionsMatch != null) {
+                EVENT_CODE_FIELD_REGEX.findAll(optionsMatch.groupValues[1]).forEach {
+                    codes.add(it.groupValues[1])
+                }
+            }
+            if (codes.isEmpty()) {
+                val anchorIdx = html.indexOf("\"Select language and format\"")
+                if (anchorIdx >= 0) {
+                    val endIdx = (anchorIdx + 4000).coerceAtMost(html.length)
+                    EVENT_CODE_FIELD_REGEX.findAll(html.substring(anchorIdx, endIdx)).forEach {
+                        codes.add(it.groupValues[1])
+                    }
+                }
+            }
+            if (codes.isEmpty()) {
+                BUYTICKETS_EVENT_REGEX.findAll(html).forEach {
+                    codes.add(it.groupValues[1].uppercase())
+                }
+            }
+            return codes.toList()
+        }
 
         internal fun buildRegionsUrl(): String =
             "https://in.bookmyshow.com/api/explore/v1/discover/regions"

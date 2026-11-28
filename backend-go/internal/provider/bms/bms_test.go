@@ -299,8 +299,8 @@ func TestParseShowtimesByEvent(t *testing.T) {
 	if title != "ENE Repeat" {
 		t.Fatalf("title = %q, want ENE Repeat", title)
 	}
-	if len(dates) != 7 || dates[0] != "20261128" {
-		t.Fatalf("dates = %v, want 7 deduped dates with 20261128 first", dates)
+	if len(dates) != 6 || dates[0] != "20261128" {
+		t.Fatalf("dates = %v, want 6 enabled deduped dates with 20261128 first", dates)
 	}
 	if len(formats) != 2 {
 		t.Fatalf("formats = %+v, want 2 ChildEvents (2D + EPIQ)", formats)
@@ -382,6 +382,27 @@ func TestParseShowtimesByEvent_DedupDatesAndEmptyEventCodeFallback(t *testing.T)
 	}
 	if len(showtimes) != 1 || showtimes[0].MovieID != "ET001" || showtimes[0].Format != "2D" {
 		t.Fatalf("showtime fallback = %+v, want MovieID=ET001 Format=2D", showtimes)
+	}
+}
+
+func TestParseShowtimesByEvent_EmptyShowDetailsWithDisabledDates(t *testing.T) {
+	raw := []byte(`{
+		"ShowDetails": [],
+		"ShowDatesArray": [
+			{"DateCode": "20261128", "isDisabled": true},
+			{"DateCode": "20261129", "isDisabled": true}
+		],
+		"AllShowDatesDisabled": true
+	}`)
+	title, dates, showtimes, formats, err := ParseShowtimesByEvent(raw, "Chennai", "chennai", "CHEN")
+	if err != nil {
+		t.Fatalf("expected nil error for empty ShowDetails, got %v", err)
+	}
+	if title != "" || len(dates) != 0 || len(showtimes) != 0 || len(formats) != 0 {
+		t.Fatalf("expected empty result, got title=%q dates=%v shows=%d fmts=%d", title, dates, len(showtimes), len(formats))
+	}
+	if _, _, _, _, err := ParseShowtimesByEvent([]byte(`{"data":{}}`), "Chennai", "chennai", "CHEN"); err == nil {
+		t.Fatal("expected error for non-byevent JSON")
 	}
 }
 

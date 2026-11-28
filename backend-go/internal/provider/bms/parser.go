@@ -375,7 +375,8 @@ type showtimesByEventPayload struct {
 		} `json:"Venues"`
 	} `json:"ShowDetails"`
 	ShowDatesArray []struct {
-		DateCode string `json:"DateCode"`
+		DateCode   string `json:"DateCode"`
+		IsDisabled bool   `json:"isDisabled"`
 	} `json:"ShowDatesArray"`
 }
 
@@ -384,16 +385,16 @@ func ParseShowtimesByEvent(rawJSON []byte, city, citySlug, regionCode string) (s
 	if err := json.Unmarshal(rawJSON, &payload); err != nil {
 		return "", nil, nil, nil, fmt.Errorf("bms decode showtimes by event: %w", err)
 	}
-	if len(payload.ShowDetails) == 0 {
+	if payload.ShowDetails == nil && payload.ShowDatesArray == nil {
 		return "", nil, nil, nil, fmt.Errorf("bms showtimes missing ShowDetails")
 	}
-
-	detail := payload.ShowDetails[0]
-	movieTitle := strings.TrimSpace(detail.Event.EventTitle)
 
 	dateSeen := make(map[string]struct{}, len(payload.ShowDatesArray))
 	dates := make([]string, 0, len(payload.ShowDatesArray))
 	for _, d := range payload.ShowDatesArray {
+		if d.IsDisabled {
+			continue
+		}
 		if dc := strings.TrimSpace(d.DateCode); dc != "" {
 			if _, ok := dateSeen[dc]; !ok {
 				dateSeen[dc] = struct{}{}
@@ -401,6 +402,13 @@ func ParseShowtimesByEvent(rawJSON []byte, city, citySlug, regionCode string) (s
 			}
 		}
 	}
+
+	if len(payload.ShowDetails) == 0 {
+		return "", dates, []model.DiscoveredShowtimeDTO{}, []model.ChildFormatDTO{}, nil
+	}
+
+	detail := payload.ShowDetails[0]
+	movieTitle := strings.TrimSpace(detail.Event.EventTitle)
 
 	type childMeta struct {
 		Title  string

@@ -1081,23 +1081,19 @@ class AppState(
 
                 if (movie.provider.equals("bms", ignoreCase = true)) {
                     val regionCode = city.regionCode.ifBlank { "HYD" }
-                    val rawJson = bmsRelay.fetchShowtimesByEventJson(
+                    val (activeEventCode, primaryParsed) = fetchBmsPrimaryByEvent(
                         eventCode = movie.movieId,
                         dateCode = date,
-                        regionCode = regionCode
+                        city = city,
+                        regionCode = regionCode,
+                        synopsisUrl = movie.ctaUrl
                     )
-                    var parsed = api.parseBmsShowtimes(
-                        kind = "byevent",
-                        rawJson = rawJson,
-                        city = city.name,
-                        citySlug = city.slug,
-                        regionCode = regionCode
-                    )
+                    var parsed = primaryParsed
                     val initialDates = parsed.dates.ifEmpty { listOf(date) }
                     val effectiveDate = if (date in initialDates) date else initialDates.first()
                     if (parsed.showtimes.isEmpty() && effectiveDate != date && effectiveDate.isNotBlank()) {
                         val retryRaw = bmsRelay.fetchShowtimesByEventJson(
-                            eventCode = movie.movieId,
+                            eventCode = activeEventCode,
                             dateCode = effectiveDate,
                             regionCode = regionCode
                         )
@@ -1110,7 +1106,7 @@ class AppState(
                         )
                     }
                     val merged = fetchBmsShowtimesWithChildFormats(
-                        primaryEventCode = movie.movieId,
+                        primaryEventCode = activeEventCode,
                         primaryResp = parsed,
                         effectiveDate = effectiveDate,
                         city = city,
@@ -1118,6 +1114,7 @@ class AppState(
                     )
                     cacheShows(merged.showtimes)
                     addWatchState = addWatchState.copy(
+                        selectedMovie = if (activeEventCode != movie.movieId) movie.copy(movieId = activeEventCode) else movie,
                         selectedMovieTitle = merged.movieTitle.ifBlank { movie.title },
                         dates = merged.dates,
                         selectedDate = effectiveDate,
@@ -1167,6 +1164,67 @@ class AppState(
                 )
             }
         }
+    }
+
+    private suspend fun fetchBmsPrimaryByEvent(
+        eventCode: String,
+        dateCode: String,
+        city: CityDTO,
+        regionCode: String,
+        synopsisUrl: String
+    ): Pair<String, ShowtimesResponse> {
+        val rawJson = bmsRelay.fetchShowtimesByEventJson(
+            eventCode = eventCode,
+            dateCode = dateCode,
+            regionCode = regionCode
+        )
+        val parsed = api.parseBmsShowtimes(
+            kind = "byevent",
+            rawJson = rawJson,
+            city = city.name,
+            citySlug = city.slug,
+            regionCode = regionCode
+        )
+        if (parsed.showtimes.isNotEmpty() || parsed.formats.isNotEmpty()) {
+            return eventCode to parsed
+        }
+
+        // Some cities open alternate formats (e.g. 3D/IMAX/regional) before the default parent eventCode.
+        val pageUrl = synopsisUrl.takeIf { BmsWebViewRelay.isBmsWebHost(it) }
+            ?: "https://in.bookmyshow.com/${city.slug.ifBlank { "hyderabad" }}/movies/-/$eventCode"
+        val altCodes = try {
+            bmsRelay.fetchMovieFormatEventCodes(pageUrl)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            emptyList()
+        }
+
+        for (altCode in altCodes) {
+            if (altCode.equals(eventCode, ignoreCase = true)) continue
+            val altParsed = try {
+                val altRaw = bmsRelay.fetchShowtimesByEventJson(
+                    eventCode = altCode,
+                    dateCode = dateCode,
+                    regionCode = regionCode
+                )
+                api.parseBmsShowtimes(
+                    kind = "byevent",
+                    rawJson = altRaw,
+                    city = city.name,
+                    citySlug = city.slug,
+                    regionCode = regionCode
+                )
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                null
+            }
+            if (altParsed != null && (altParsed.showtimes.isNotEmpty() || altParsed.formats.isNotEmpty())) {
+                return altCode to altParsed
+            }
+        }
+        return eventCode to parsed
     }
 
     private suspend fun fetchBmsShowtimesWithChildFormats(
@@ -1353,29 +1411,32 @@ class AppState(
                         addWatchState = addWatchState.copy(
                             loadingMessage = "Fetching BookMyShow showtimes via device..."
                         )
-                        val raw = bmsRelay.fetchShowtimesByEventJson(
+                        val (activeEventCode, primaryParsed) = fetchBmsPrimaryByEvent(
                             eventCode = resolved.eventCode,
                             dateCode = dateCode,
-                            regionCode = regionCode
+                            city = city,
+                            regionCode = regionCode,
+                            synopsisUrl = targetUrl
                         )
-                        var parsed = api.parseBmsShowtimes("byevent", raw, city.name, city.slug, regionCode)
+                        var parsed = primaryParsed
                         val initialDates = parsed.dates.ifEmpty { listOf(dateCode) }
                         val selectedDate = if (dateCode in initialDates) dateCode else initialDates.first()
                         if (parsed.showtimes.isEmpty() && selectedDate != dateCode && selectedDate.isNotBlank()) {
                             val retryRaw = bmsRelay.fetchShowtimesByEventJson(
-                                eventCode = resolved.eventCode,
+                                eventCode = activeEventCode,
                                 dateCode = selectedDate,
                                 regionCode = regionCode
                             )
                             parsed = api.parseBmsShowtimes("byevent", retryRaw, city.name, city.slug, regionCode)
                         }
                         val merged = fetchBmsShowtimesWithChildFormats(
-                            primaryEventCode = resolved.eventCode,
+                            primaryEventCode = activeEventCode,
                             primaryResp = parsed,
                             effectiveDate = selectedDate,
                             city = city,
                             regionCode = regionCode
                         )
+                        shareContext = shareContext.copy(eventCode = activeEventCode)
                         cacheShows(merged.showtimes)
                         addWatchState = addWatchState.copy(
                             selectedProvider = "bms",
